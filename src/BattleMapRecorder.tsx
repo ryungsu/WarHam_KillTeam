@@ -16,8 +16,9 @@ import type { BattleMapArchive, MapFrame, MapUnit } from './battleMap';
 import { mapDetails } from './mapCatalog';
 import { MapPreview } from './MapPreview';
 import { exportBattleMap } from './exportBattleMap';
-import { deleteBattlePhoto, listBattlePhotos, saveBattlePhoto } from './battlePhotos';
+import { countBattlePhotos, deleteBattlePhoto, listBattlePhotos, listBattlePhotosForBattle, saveBattlePhoto } from './battlePhotos';
 import type { BattlePhoto } from './battlePhotos';
+import { createBattlePhotosZip } from './photoZip';
 import './battleMap.css';
 
 type Props = {
@@ -78,6 +79,8 @@ function MapEditor({
   const [photos, setPhotos] = useState<Array<BattlePhoto & { url: string }>>([]);
   const [photoPreview, setPhotoPreview] = useState<(BattlePhoto & { url: string }) | null>(null);
   const [savingPhoto, setSavingPhoto] = useState(false);
+  const [photoCount, setPhotoCount] = useState(0);
+  const [exportingPhotos, setExportingPhotos] = useState(false);
   const [routeStart, setRouteStart] = useState<{id:string;x:number;y:number}|null>(null);
   const [error, setError] = useState('');
   const [exporting, setExporting] = useState(false);
@@ -133,8 +136,9 @@ function MapEditor({
     let active = true;
     setPhotos([]);
     setPhotoPreview(null);
-    listBattlePhotos(battleId, tp).then((records) => {
+    Promise.all([listBattlePhotos(battleId, tp), countBattlePhotos(battleId)]).then(([records, count]) => {
       if (!active) return;
+      setPhotoCount(count);
       setPhotos(records.map((record) => {
         const url = URL.createObjectURL(record.blob);
         photoUrls.current.add(url);
@@ -230,6 +234,7 @@ function MapEditor({
       const url = URL.createObjectURL(record.blob);
       photoUrls.current.add(url);
       setPhotos((current) => [...current, { ...record, url }]);
+      setPhotoCount((count) => count + 1);
     } catch {
       setError('사진 저장에 실패했습니다. 브라우저 저장 공간을 확인하세요.');
     } finally {
@@ -243,9 +248,36 @@ function MapEditor({
       URL.revokeObjectURL(photo.url);
       photoUrls.current.delete(photo.url);
       setPhotos((current) => current.filter((item) => item.id !== photo.id));
+      setPhotoCount((count) => Math.max(0, count - 1));
       if (photoPreview?.id === photo.id) setPhotoPreview(null);
     } catch {
       setError('사진을 삭제하지 못했습니다.');
+    }
+  }
+
+  async function downloadAllPhotos() {
+    setExportingPhotos(true);
+    setError('');
+    try {
+      const records = await listBattlePhotosForBattle(battleId);
+      if (!records.length) {
+        setError('저장된 전투 사진이 없습니다.');
+        return;
+      }
+      const zip = await createBattlePhotosZip(records);
+      const url = URL.createObjectURL(zip);
+      const anchor = document.createElement('a');
+      const safeRosterName = (roster?.name || 'Kill Team').replace(/[\\/:*?"<>|]+/g, '-').slice(0, 48);
+      anchor.href = url;
+      anchor.download = `${date}_${safeRosterName}_TP-사진.zip`;
+      document.body.append(anchor);
+      anchor.click();
+      anchor.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } catch {
+      setError('사진 ZIP을 만들지 못했습니다. 저장 공간을 확인하고 다시 시도하세요.');
+    } finally {
+      setExportingPhotos(false);
     }
   }
 
@@ -524,6 +556,9 @@ function MapEditor({
         />
         <button type="button" className="archive-photo-capture" disabled={savingPhoto} onClick={() => photoInput.current?.click()}>
           {savingPhoto ? '사진 저장 중…' : `📷 ${title} 사진 찍기`}
+        </button>
+        <button type="button" className="archive-photo-download" disabled={!photoCount || exportingPhotos} onClick={() => void downloadAllPhotos()}>
+          {exportingPhotos ? 'ZIP 만드는 중…' : `📥 전체 사진 저장 · ${photoCount}장`}
         </button>
         <button type="button" className="archive-undo-button" disabled={!undo.length} onClick={undoOnce} aria-label="맵 편집 되돌리기 (Ctrl+Z)" title="맵 편집 되돌리기 · Ctrl+Z">
           <span aria-hidden="true">↶</span><kbd>Ctrl+Z</kbd>

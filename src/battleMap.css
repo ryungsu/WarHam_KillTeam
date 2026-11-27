@@ -319,6 +319,7 @@
 .archive-roster-list .selected { outline:2px solid #ffdf8f; }
 .archive-photo-input { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
 .archive-photo-capture { border-color:#dc7140; color:#ff9b68; }
+.archive-photo-download { border-color:#62868e; color:#dff4f6; }
 .archive-photo-hint { margin:-.35rem 0 .65rem; color:#aebbc4; font-size:11px; }
 .archive-photo-gallery { display:grid; gap:6px; margin:0 0 .8rem; padding:8px 10px; border:1px solid #425563; border-radius:8px; background:#101820; }
 .archive-photo-gallery-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; color:#dce5eb; font-size:13px; }
@@ -386,6 +387,7 @@
   .archive-actions button {
     flex: 1 1 43%;
   }
+  .archive-actions .archive-photo-download { flex-basis:100%; }
   .archive-editor-grid {
     grid-template-columns: 1fr;
   }

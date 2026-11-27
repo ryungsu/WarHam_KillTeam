@@ -88,6 +88,26 @@ export async function listBattlePhotos(battleId: string, tp: number): Promise<Ba
   });
 }
 
+export async function listBattlePhotosForBattle(battleId: string): Promise<BattlePhoto[]> {
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(storeName, 'readonly');
+    const request = transaction.objectStore(storeName).index('battleId').getAll(battleId);
+    request.onsuccess = () => resolve((request.result as BattlePhoto[]).sort((a, b) => a.tp - b.tp || a.capturedAt.localeCompare(b.capturedAt)));
+    request.onerror = () => reject(request.error ?? new Error('Photo read failed'));
+  });
+}
+
+export async function countBattlePhotos(battleId: string): Promise<number> {
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(storeName, 'readonly');
+    const request = transaction.objectStore(storeName).index('battleId').count(battleId);
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error ?? new Error('Photo count failed'));
+  });
+}
+
 export async function deleteBattlePhoto(id: string): Promise<void> {
   const db = await openDatabase();
   await new Promise<void>((resolve, reject) => {
