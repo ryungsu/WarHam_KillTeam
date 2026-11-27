@@ -229,5 +229,75 @@
     "imageY": 386.56,
     "mappingMethod": "same PDF card header coordinates",
     "sha256": "b5823ef4cb5350c9d4643194bdc83f7f6ee4d091d76ee726ad781588ea20f2bc"
+  },
+  {
+    "id": "TAU-VESP-OSD",
+    "matchedTitle": "OVERSIGHT DRONE",
+    "source": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_vespid_stingwings-nlzpwv7uek-hi7rw05vox.pdf",
+    "page": 1,
+    "pdfImage": "Im7.jp2",
+    "titleY": 597.9251,
+    "imageY": 584.9391454,
+    "sha256": "b1136798404619ff40184bd5730f4d73c3f219b7e980bdf82d5b595c0a6b8b78"
+  },
+  {
+    "id": "TAU-VESP-VLS",
+    "matchedTitle": "VESPID LONGSTING",
+    "source": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_vespid_stingwings-nlzpwv7uek-hi7rw05vox.pdf",
+    "page": 1,
+    "pdfImage": "Im15.jp2",
+    "titleY": 201.0748,
+    "imageY": 188.0875846,
+    "sha256": "969c8f0186ede164e2437c00a6393573bf05f380179442312edaa82873aa7af8"
+  },
+  {
+    "id": "TAU-VESP-VSL",
+    "matchedTitle": "VESPID STRAIN LEADER",
+    "source": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_vespid_stingwings-nlzpwv7uek-hi7rw05vox.pdf",
+    "page": 1,
+    "pdfImage": "Im23.jp2",
+    "titleY": 796.3504,
+    "imageY": 783.3925774,
+    "sha256": "79c77bcc9ed5654cbefcc0921aa4f63263d1aa9766338b265fd9444477baca11"
+  },
+  {
+    "id": "TAU-VESP-VSB",
+    "matchedTitle": "VESPID SKYBLAST",
+    "source": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_vespid_stingwings-nlzpwv7uek-hi7rw05vox.pdf",
+    "page": 2,
+    "pdfImage": "Im7.jp2",
+    "titleY": 597.9251,
+    "imageY": 585.0544274,
+    "sha256": "dec5f2c0c64281488382b26d5ca37749da64fe3c1e21f9b824b52462d5b82d99"
+  },
+  {
+    "id": "TAU-VESP-VSG",
+    "matchedTitle": "VESPID SWARMGUARD",
+    "source": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_vespid_stingwings-nlzpwv7uek-hi7rw05vox.pdf",
+    "page": 2,
+    "pdfImage": "Im14.jp2",
+    "titleY": 201.0748,
+    "imageY": 189.2977268,
+    "sha256": "6b0151af51fab06a0e3c819a03ef2e69b9a098a5e0f7788e55d73ec3285350a3"
+  },
+  {
+    "id": "TAU-VESP-VSS",
+    "matchedTitle": "VESPID SHADESTRAIN",
+    "source": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_vespid_stingwings-nlzpwv7uek-hi7rw05vox.pdf",
+    "page": 2,
+    "pdfImage": "Im22.jp2",
+    "titleY": 796.3504,
+    "imageY": 783.4050133,
+    "sha256": "91a9dc70b192e7dc6fd09e5b984eff4c005bb5a413c7806157747d07b0eb0dca"
+  },
+  {
+    "id": "TAU-VESP-WAR",
+    "matchedTitle": "VESPID WARRIOR",
+    "source": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_vespid_stingwings-nlzpwv7uek-hi7rw05vox.pdf",
+    "page": 3,
+    "pdfImage": "Im9.jp2",
+    "titleY": 796.3504,
+    "imageY": 783.4895623,
+    "sha256": "2fc3ff8b0da4334e1dfdfb034d4d954fab12a3b546f76219ce309c428bce036d"
   }
 ]

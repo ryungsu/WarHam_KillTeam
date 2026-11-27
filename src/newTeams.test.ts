@@ -42,3 +42,18 @@ test('October timing corrections are applied and Vox Scream supports escalating 
 });
 
 test('Ravener faction abilities are visible for every operative and unique actions remain available',()=>{const t=get('TYR-RAV');for(const o of t.opTypes)assert.deepEqual(o.abilities.filter(a=>a.isFactionRule).map(a=>a.abilityName).sort(),['Burrow','Predatory Instincts','Tunnel']);assert.ok(t.opTypes.find(o=>o.opTypeName==='Ravener Felltalon')!.abilities.some(a=>a.abilityName==='Toxic Lunge'&&!a.isFactionRule));assert.ok(t.opTypes.find(o=>o.opTypeName==='Ravener Prime')!.abilities.some(a=>a.abilityName==='Synaptic Link'&&!a.isFactionRule))});
+
+test('Vespid roster requires its leader and drone, and only Warriors can repeat', () => {
+ const team = get('TAU-VESP');
+ const names = ['Vespid Strain Leader', 'Oversight Drone', 'Vespid Longsting', ...Array(8).fill('Vespid Warrior')];
+ assert.deepEqual(validate(make(team.killteamId, names), team), []);
+ for (const [index, replacement, message] of [
+  [0, 'Vespid Warrior', /리더/],
+  [1, 'Vespid Warrior', /오버사이트 드론/],
+  [3, 'Vespid Longsting', /Vespid Longsting 최대 1/],
+ ] as const) {
+  const invalid = [...names];
+  invalid[index] = replacement;
+  assert.ok(validate(make(team.killteamId, invalid), team).some(error => message.test(error)));
+ }
+});

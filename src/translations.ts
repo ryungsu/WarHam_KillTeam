@@ -1,3 +1,4 @@
+import {vespidNames,vespidTexts} from './vespidTranslations';
 import {expansionNames,expansionTexts} from './expansionTranslations';
 import {aquilonNames,aquilonTexts} from './aquilonTranslations';
 export const names:Record<string,string>={
@@ -117,3 +118,6 @@ Object.assign(texts,aquilonTexts);
 
 Object.assign(names,expansionNames);
 Object.assign(texts,expansionTexts);
+
+Object.assign(names,vespidNames);
+Object.assign(texts,vespidTexts);

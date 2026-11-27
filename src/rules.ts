@@ -21,7 +21,7 @@ export function loadouts(op:Operative):string[][] {
  return sets.map(s=>s.map(n=>{const w=op.weapons.find(w=>w.wepName.toLowerCase()===n.toLowerCase());if(!w)throw new Error(`Missing weapon ${op.opTypeId}: ${n}`);return w.wepId}));
 }
 export const isLeader=(op:Operative)=>op.keywords.split(',').some(k=>k.trim()==='LEADER');
-export const teamSize=(t:Team)=>t.killteamId==='IMP-TEMPAQ'?11:['IMP-DW','TYR-RAV'].includes(t.killteamId)?5:['CHAOS-PM','CHAOS-NC'].includes(t.killteamId)?6:t.killteamId==='IMP-AOD'?6:9;
+export const teamSize=(t:Team)=>['IMP-TEMPAQ','TAU-VESP'].includes(t.killteamId)?11:['IMP-DW','TYR-RAV'].includes(t.killteamId)?5:['CHAOS-PM','CHAOS-NC'].includes(t.killteamId)?6:t.killteamId==='IMP-AOD'?6:9;
 export const equipmentLimit=(r:Roster,t:Team)=>4+(r.members.some(m=>t.opTypes.find(o=>o.opTypeId===m.type)?.abilities.some(a=>a.abilityName==='Adaptable Armoury'))?1:0);
 export function validate(r:Roster,t:Team):string[]{
  const errors:string[]=[];const total=teamSize(t);
@@ -47,6 +47,7 @@ export function validate(r:Roster,t:Team):string[]{
   const gunner=t.opTypes.find(o=>o.opTypeName==='Aquilon Gunner');
   for(const gun of ['Melta Carbine','Plasma Carbine']){const id=gunner?.weapons.find(w=>w.wepName===gun)?.wepId;if(id&&r.members.filter(m=>m.type===gunner?.opTypeId&&m.loadout.includes(id)).length>1)errors.push(`${gun} 거너는 각각 최대 1명입니다.`)}
  }
+ if(t.killteamId==='TAU-VESP' && ops.filter(o=>o?.opTypeId==='TAU-VESP-OSD').length!==1)errors.push('오버사이트 드론을 정확히 1기 선택하세요.');
  const maxEquipment=equipmentLimit(r,t);
  if(r.equipment.length>maxEquipment||new Set(r.equipment).size!==r.equipment.length)errors.push(`서로 다른 장비 최대 ${maxEquipment}개를 선택하세요.`);
  if(r.equipment.some(id=>!t.equipments.some(e=>e.eqId===id)))errors.push('알 수 없는 장비');

@@ -14,7 +14,7 @@ parser.add_argument('--pdf-dir', type=Path, default=ROOT / 'tmp/new-teams')
 args = parser.parse_args()
 teams = json.loads((ROOT / 'public/data/teams.json').read_text(encoding='utf-8'))
 proofs = json.loads((ROOT / 'data-original/portrait-card-mapping.json').read_text(encoding='utf-8'))
-slugs = {'CHAOS-PM': 'plague-marines', 'CHAOS-NC': 'nemesis-claw', 'TYR-RAV': 'raveners'}
+slugs = {'CHAOS-PM': 'plague-marines', 'CHAOS-NC': 'nemesis-claw', 'TYR-RAV': 'raveners', 'TAU-VESP': 'vespid-stingwings'}
 errors = []
 checked = 0
 for team_id, slug in slugs.items():

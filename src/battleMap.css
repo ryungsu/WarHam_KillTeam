@@ -1,0 +1,312 @@
+.battle-record-tabs {
+  display: flex;
+  gap: 0.65rem;
+  margin: 1rem 0;
+}
+.battle-record-tabs button {
+  flex: 1;
+  min-height: 48px;
+}
+.battle-record-view[hidden] {
+  display: none !important;
+}
+.battle-map-recorder {
+  --archive-blue: #70c7f4;
+  --archive-red: #fa9aa7;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  background: #111b24;
+  border: 1px solid #44515b;
+  border-radius: 14px;
+}
+.archive-header .eyebrow {
+  color: #dfba86;
+}
+.archive-header h2 {
+  margin: 0.3rem 0;
+  color: #f3f4f4;
+}
+.archive-header p {
+  color: #b7c4ce;
+  font-size: 1rem;
+}
+.archive-turns {
+  display: flex;
+  gap: 0.4rem;
+  margin: 1.2rem 0;
+}
+.archive-turns button {
+  flex: 1;
+  min-height: 46px;
+  padding: 0.55rem 0.35rem;
+  white-space: nowrap;
+}
+.archive-turns button.selected,
+.archive-modebar button.selected,
+.battle-record-tabs button.selected {
+  background: #244153;
+  color: #eaf6fd;
+  border-color: #70c7f4;
+  box-shadow: inset 0 -2px #70c7f4;
+}
+.archive-actions,
+.archive-modebar,
+.archive-savebar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  margin: 0.8rem 0;
+}
+.archive-actions button,
+.archive-modebar button,
+.archive-savebar button {
+  min-height: 44px;
+  font-size: 0.9rem;
+}
+.archive-modebar label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.9rem;
+}
+.archive-modebar input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+.archive-map-scroll {
+  overflow: auto;
+  border: 2px solid #b5c3cd;
+  border-radius: 3px;
+  background: #243441;
+}
+.archive-map-scroll.zoomed {
+  max-height: 76dvh;
+}
+.archive-map-scroll.zoomed .archive-board {
+  min-width: 950px;
+}
+.archive-board {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+  background-color: #23333f;
+  background-image:
+    linear-gradient(#829ca920 1px, transparent 1px),
+    linear-gradient(90deg, #829ca920 1px, transparent 1px);
+  background-size: 5% 5%;
+}
+.archive-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+.archive-blank {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #c8d0d7;
+  padding: 2rem;
+  text-align: center;
+}
+.archive-arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.archive-arrows line {
+  stroke: #ffdc8c;
+  stroke-width: 0.65;
+  stroke-dasharray: 1.5 0.8;
+  filter: drop-shadow(0 1px 1px #000);
+}
+.battle-map-recorder .archive-unit {
+  --unit-color: var(--archive-blue);
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  overflow: visible;
+  box-shadow: none;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  z-index: 2;
+}
+.battle-map-recorder .archive-unit.red {
+  --unit-color: var(--archive-red);
+}
+.archive-unit-circle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--unit-color);
+  border-radius: 50%;
+  background: #175778;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  box-shadow: 0 0 0 3px #101922;
+}
+.archive-unit.red .archive-unit-circle {
+  background: #8b3441;
+}
+.archive-unit.selected {
+  z-index: 4;
+}
+.archive-unit.selected .archive-unit-circle {
+  outline: 3px solid #ffdf8f;
+  outline-offset: 3px;
+}
+.archive-unit:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 5px;
+}
+.archive-unit.incapacitated .archive-unit-circle {
+  background: #4a4e54;
+}
+.archive-cross {
+  position: absolute;
+  inset: -8px;
+  font-size: 52px;
+  line-height: 44px;
+  color: #fff;
+  text-shadow: 0 1px 3px #000;
+}
+.archive-unit-label {
+  display: none;
+  position: absolute;
+  left: 46px;
+  top: 4px;
+  max-width: 210px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--unit-color);
+  background: #111b24ed;
+  color: #f6f7f8;
+  font-size: 14px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.show-labels .archive-unit-label,
+.archive-unit.selected .archive-unit-label {
+  display: block;
+}
+.archive-unit.label-left .archive-unit-label {
+  left: auto;
+  right: 46px;
+}
+.archive-score {
+  display: flex;
+  gap: 2rem;
+  justify-content: space-between;
+  padding: 1rem 0 0.2rem;
+}
+.archive-score strong {
+  font-size: clamp(1.05rem, 3vw, 1.5rem);
+}
+.archive-score small {
+  display: inline-block;
+  margin-left: 0.4rem;
+  font-size: 0.9rem;
+  color: #c5cdd4;
+}
+.battle-map-recorder .blue {
+  color: var(--archive-blue);
+}
+.battle-map-recorder .red {
+  color: var(--archive-red);
+}
+.archive-editor-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.archive-editor-grid .panel {
+  margin: 0;
+  min-width: 0;
+}
+.archive-editor-grid input,
+.archive-editor-grid select,
+.archive-editor-grid textarea {
+  font-size: 1rem;
+}
+.archive-nudge {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+}
+.archive-nudge button {
+  flex: 1;
+  min-height: 44px;
+}
+.archive-add-unit {
+  border-top: 1px solid #63717c;
+  margin-top: 1.2rem;
+  padding-top: 0.8rem;
+}
+.archive-unit-list {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+}
+.archive-unit-list button {
+  text-align: left;
+  min-height: 44px;
+}
+.archive-unit-list span {
+  display: inline-block;
+  min-width: 2rem;
+  font-weight: 800;
+}
+.archive-unit-list .selected {
+  border-color: #e1bc83;
+}
+@media (max-width: 600px) {
+  .battle-map-recorder {
+    padding: 0.65rem;
+    margin-inline: -0.25rem;
+  }
+  .archive-actions button {
+    flex: 1 1 43%;
+  }
+  .archive-editor-grid {
+    grid-template-columns: 1fr;
+  }
+  .archive-unit-label {
+    max-width: 130px;
+  }
+  .archive-board:not(:has(.archive-unit.selected)) .archive-unit-label {
+    display: none;
+  }
+  .archive-board .archive-unit:not(.selected) .archive-unit-label {
+    display: none;
+  }
+  .archive-savebar button {
+    flex: 1;
+  }
+  .archive-score {
+    gap: 0.5rem;
+  }
+}

@@ -1,0 +1,83 @@
+export const vespidNames: Record<string, string> = {
+  'Vespid Stingwings': '베스피드 스팅윙',
+  'Vespid Strain Leader': '베스피드 스트레인 리더',
+  'Oversight Drone': '오버사이트 드론',
+  'Vespid Longsting': '베스피드 롱스팅',
+  'Vespid Shadestrain': '베스피드 셰이드스트레인',
+  'Vespid Skyblast': '베스피드 스카이블라스트',
+  'Vespid Swarmguard': '베스피드 스웜가드',
+  'Vespid Warrior': '베스피드 워리어',
+  'Neutron Blaster': '중성자 블래스터',
+  'Neutron Rail Rifle': '중성자 레일 라이플',
+  'Neutron Sting': '중성자 스팅',
+  'Neutron Grenade': '중성자 수류탄',
+  'Neutron Grenade Launcher': '중성자 유탄발사기',
+  'Ram': '충돌',
+  'Claws': '발톱',
+  'Skytorch': '스카이토치',
+  'Communion': '교감',
+  'Commune': '교감 지휘',
+  'Communion Helm': '교감 헬멧',
+  'Fly': '비행',
+  'Neutron Charge': '중성자 충전',
+  'Aerial Guidance': '공중 유도',
+  'Evasive Drone': '회피 드론',
+  '*Neutron Fragment': '*중성자 파편',
+  'Camouflaged': '위장',
+  'Ghost Rig': '은폐 장비',
+  '*Neutron Bombardment': '*중성자 폭격',
+  'Neutron Fallout': '중성자 낙진',
+  '*Skytorch': '*스카이토치',
+  'Skytorch Assault': '스카이토치 강습',
+  'Warrior Instincts': '전사의 본능',
+  'Aerial Agility': '공중 기동',
+  'Airborne Predators': '공중 포식자',
+  'Hardened Exoskeleton': '경화 외골격',
+  'Sting': '독침',
+  'Darting Flight': '급속 비행',
+  'Neutron Overload': '중성자 과부하',
+  'Ocelli': '단안',
+  'Vicious Venom': '맹독',
+  'Neurostimulant': '신경 자극제',
+  'Accelerant Stimulant': '가속 자극제',
+  'Convergence Stimulant': '집중 자극제',
+  'Aggression Stimulant': '공격성 자극제',
+};
+
+const communion = '전략 단계의 Ready 단계마다 이전 TP에 남은 교감 점수를 버리고 D3점을 얻습니다. 아군 오버사이트 드론이 전장에 있으면 1점을 추가합니다. 다음 제한은 드론에 적용되지 않습니다.\n\n- 사격은 8인치 이내의 가장 가까운 적만 대상으로 삼습니다. 다른 아군 베스피드의 통제 범위에 있는 적은 제외합니다. 다른 적을 선택하려면 1점을 씁니다. 8인치 이내에 적이 없어 더 먼 적을 선택할 때도 1점이 필요합니다. Blast·Torrent는 첫 표적에만 적용합니다.\n- 돌격은 도달할 수 있는 적 중 가장 가까운 적의 통제 범위에서 끝냅니다. 다른 적에게 돌격하려면 1점을 씁니다.\n- Pick Up Marker와 임무 행동에는 1점이 추가로 필요합니다. Breach와 Operate Hatch는 예외입니다.\n- 사격 시 1점을 써서 공격 주사위 하나를 재굴림할 수 있습니다. 사격 시퀀스당 최대 한 번입니다.';
+const fly = '이동하는 행동에서 비행을 선택할 수 있습니다. 일반 이동 대신 요원을 들어 올려 원래 위치로부터 Move 수치 이내에 완전히 들어오도록 다시 배치합니다. Dash는 3인치이며 수평 거리만 잽니다. Charge는 추가 거리를 얻지 않습니다. 배치 가능한 위치여야 하며, Charge가 아니면 적 통제 범위 안에 배치할 수 없습니다. 근접전 구역에서는 벽을 가로질러 거리를 잴 수 없고 열린 해치 건너편에도 배치할 수 없습니다.';
+const neutron = '이름에 Neutron이 들어간 무기가 중성자 무기입니다. 아군 베스피드가 이동하거나 비행하면 그 요원의 중성자 무기에 TP 종료까지 Piercing 1을 적용합니다.';
+
+export const vespidTexts: Record<string, string> = {
+  'TAU-VESP-VSL-A-COM': '편성할 때 베스피드 전략 플로이 하나를 지정합니다. 리더가 전장에 있고 적 통제 범위 밖에 있으면 그 플로이의 비용은 0CP입니다.',
+  'TAU-VESP-VSL-A-CH': '리더의 활성화마다 한 번, 교감 1점을 무료로 쓰거나 교감 1점을 써서 3인치 이내의 다른 아군 베스피드가 즉시 무료 1AP 임무 행동을 하게 합니다. 그 행동의 교감 점수 비용은 별도로 지불하며 집중 자극제로 면제할 수 없습니다.',
+  'TAU-VESP-OSD-AG': '지원. 드론의 다음 활성화 시작 전까지, 드론 6인치 이내의 다른 아군 베스피드가 드론에게 보이는 적을 사격하면 그 아군의 원거리 무기에 Lethal 5+와 Saturate를 적용합니다. 드론이 적 통제 범위 안에 있으면 이 행동을 할 수 없고 효과도 적용되지 않습니다.',
+  'TAU-VESP-OSD-A-EDR': '공중 유도·Charge·Dash·Fall Back·Fight·Reposition만 할 수 있습니다. 거점 통제 판정에서 APL을 1 낮게 취급하며 실제 APL 변경과 중첩됩니다. 시야는 미니어처 위쪽 원반을 머리로 봅니다. Conceal 상태로 엄폐 중이면 2인치 이내를 제외하고 Seek나 Vantage 등에도 불구하고 유효 표적이 되지 않습니다. 드론을 사격할 때 Piercing을 무시합니다.',
+  'TAU-VESP-VLS-A-NF': '공격 주사위를 하나라도 해결했고 표적이 전투불능이 아니면 중성자 파편 토큰을 하나 줍니다. 그 요원이 활성화할 때 토큰마다 D3 피해를 입히며 각각 따로 굴립니다.',
+  'TAU-VESP-VSS-A-CAM': '이 요원이 사격의 유효 표적이면 Piercing을 무시하고 엄폐로 보존한 방어 주사위를 치명 성공으로 처리합니다. Blast의 2차 표적처럼 유효 표적으로 직접 선택되지 않았다면 적용하지 않습니다.',
+  'TAU-VESP-VSS-A-GR': 'Conceal 상태에서는 사격하는 요원의 6인치 이내에 있을 때만 유효 표적으로 선택할 수 있습니다. Blast의 2차 표적처럼 직접 선택되지 않은 경우에는 적용하지 않습니다.',
+  'TAU-VESP-VSB-A-NB': '주 표적의 통제 범위 안에 중성자 낙진 마커 하나를 놓습니다.',
+  'TAU-VESP-VSB-A-NF': '각 적 요원의 활성화 중 한 번, 낙진 마커 2인치 이내에 들어오거나 이미 그 안에 있으면 즉시 D3 피해를 입힙니다. 여러 마커의 효과는 중첩되지 않습니다.',
+  'TAU-VESP-VSG-A-ST': '스카이토치 강습에서만 사용합니다. 유효 표적을 고르는 대신 이동 전후 위치 사이의 수평 구역에 있는 각 요원을 가장 먼 순서부터 따로 사격합니다. Vantage 아래에 완전히 들어간 요원은 제외합니다. 대상은 엄폐나 가려짐을 받지 않습니다. 이동 전 위치에 28mm 원형 마커를 놓아 구역을 표시할 수 있으며, 근접전 구역에서는 사이에 놓인 벽을 따라 구역이 꺾입니다.',
+  'TAU-VESP-VSG-A-TOR0': '스카이토치 구역 밖에서 2차 표적을 선택할 수 없습니다. 다른 규칙을 판정할 때는 Torrent 무기로 취급합니다.',
+  'TAU-VESP-VSG-ST': '무료 Reposition을 합니다. 반드시 비행하며 최대 2인치를 추가할 수 있습니다. 이어서 스카이토치 프로필의 플레이머로 무료 사격합니다. Conceal 상태이거나 적 통제 범위 안에서는 사용할 수 없습니다.',
+  'TAU-VESP-WAR-A-WI': '사격 시퀀스 중 교감 점수를 쓰지 않으면 종료까지 중성자 블래스터에 Accurate 1을 적용합니다.',
+  'TAU-VESP-S-AA': '적이 대응 행동 또는 끼어드는 행동으로 사격하거나, 이동 또는 배치된 활성화 중 아군 베스피드를 사격할 때 적용합니다. 일반 피해를 입힐 공격 주사위마다 D6를 굴려 5+면 해당 피해를 무시합니다. 사격 시퀀스당 주사위 하나만 무시할 수 있습니다.',
+  'TAU-VESP-S-AP': '아군 베스피드가 자신의 활성화 중 이동하거나 비행하면 활성화 종료까지 그 요원의 무기에 Balanced를 적용합니다.',
+  'TAU-VESP-S-HES': '드론을 제외한 아군 베스피드가 근접전 또는 반격을 할 때 일반 피해가 4 이상이면 받는 피해를 1 줄입니다.',
+  'TAU-VESP-S-ST': '아군 베스피드의 발톱 명중을 1 개선하고 Lethal 5+와 Shock을 적용합니다.',
+  'TAU-VESP-T-DFL': '아군 베스피드가 Reposition할 때 사용합니다. 이동이나 비행 배치 거리를 D3인치 늘릴 수 있습니다. 그 요원은 이번 TP가 끝날 때까지 사격이나 근접전을 할 수 없습니다.',
+  'TAU-VESP-T-NO': '이번 활성화 중 이동하거나 비행한 아군 베스피드가 중성자 무기로 사격해 치명 성공을 해결할 때 사용합니다. 표적이 4인치 이내면 D3 추가 피해를 입힙니다.',
+  'TAU-VESP-T-OCL': '이번 활성화 중 비행한 아군 베스피드가 사격할 때 사용합니다. 사격 종료까지 Vantage의 첫째·둘째 효과를 얻으며, 해당 규칙의 높이 차이 판정에서 3인치 더 높은 것으로 취급합니다. 교감 거리와 표적선은 바뀌지 않습니다.',
+  'TAU-VESP-T-VV': '드론을 제외한 아군 베스피드가 근접전에서 치명 성공으로 타격할 때 사용합니다. D3 추가 피해를 입힙니다.',
+  'TAU-VESP-NS': '전략 단계의 Ready 단계에 얻을 교감 점수를 굴릴 때 D3 두 개를 굴리고 하나를 선택할 수 있습니다.',
+  'TAU-VESP-AS': '드론을 제외한 아군 베스피드가 Charge 또는 Dash할 때 1인치를 추가로 이동할 수 있습니다. 비행했다면 1인치 더 멀리 배치할 수 있습니다.',
+  'TAU-VESP-CS': 'TP당 한 번, 아군 베스피드 하나가 교감 점수 소모 없이 Pick Up Marker 또는 임무 행동을 할 수 있습니다.',
+  'TAU-VESP-AGS': '드론을 제외한 아군 베스피드가 근접전 중이면 그 근접 무기에 Ceaseless를 적용합니다.',
+};
+
+for (const role of ['VSL', 'OSD', 'VLS', 'VSS', 'VSB', 'VSG', 'WAR']) {
+  vespidTexts[`TAU-VESP-${role}-A-COMM`] = communion;
+  vespidTexts[`TAU-VESP-${role}-A-FLY`] = fly;
+  if (role !== 'OSD' && role !== 'VSG') vespidTexts[`TAU-VESP-${role}-A-BC`] = neutron;
+}
