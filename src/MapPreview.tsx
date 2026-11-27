@@ -14,7 +14,7 @@ export function MapPreview({ value }: { value: string }) {
   if (!value) return null;
   const credit =
     map?.kind === 'wtc'
-      ? 'WTC 2026 · v1.4 · 2026-07-26'
+      ? map.packLabel
       : map?.kind === 'community'
         ? '커뮤니티 추천 · Squad Games'
         : map?.kind === 'official'
@@ -71,7 +71,7 @@ export function MapPreview({ value }: { value: string }) {
               <p>{map.note}</p>
               <p>{map.credit} · 원본 PDF 페이지를 이미지로 변환</p>
               <a
-                href={`${base}images/maps/wtc-2026-v1.4.pdf#page=${map.page}`}
+                href={`${base}images/maps/${map.localPdf}#page=${map.page}`}
                 target="_blank"
                 rel="noreferrer"
               >

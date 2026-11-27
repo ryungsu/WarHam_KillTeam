@@ -192,7 +192,7 @@ export async function exportBattleMap(
   text(line, margin, y, 23);
   text(
     map?.kind === 'wtc'
-      ? 'Map credit · WTC Kill Team 2026 v1.4 · wtc-belgium.com'
+      ? `Map credit · ${map.packLabel} · wtc-belgium.com`
       : map?.kind === 'community'
         ? 'Map credit · Squad-Games · CC BY 4.0 · squad-games.net'
         : 'Map source · Approved Ops 2025 · Warhammer Community / Wahapedia',

@@ -8,14 +8,21 @@ import {
   removeMapUnit,
   validArchive,
 } from './battleMap.ts';
-import { wtcMaps } from './wtcMaps.ts';
+import { wtcMaps, wtcIndoorMaps, wtcOutdoorMaps } from './wtcMaps.ts';
 import type { Roster, Team } from './types.ts';
 
-test('all six WTC layouts point at their official numbered pages and bundled assets', () => {
-  assert.equal(wtcMaps.length, 6);
-  assert.equal(new Set(wtcMaps.map((map) => map.value)).size, 6);
+test('WTC indoor and outdoor layouts retain their editions, original pages and bundled assets', () => {
+  assert.equal(wtcMaps.length, 12);
+  assert.equal(wtcIndoorMaps.length, 6);
+  assert.equal(wtcOutdoorMaps.length, 6);
+  assert.equal(new Set(wtcMaps.map((map) => map.value)).size, 12);
   for (const [index, map] of wtcMaps.entries()) {
-    assert.equal(map.page, index + 5);
+    assert.equal(map.page, index < 6 ? index + 12 : index - 6 + 5);
+    assert.ok(
+      existsSync(
+        new URL(`../public/images/maps/${map.localPdf}`, import.meta.url),
+      ),
+    );
     assert.ok(map.source.startsWith('https://wtc-belgium.com/'));
     for (const asset of [map.image, map.boardImage]) {
       assert.ok(
