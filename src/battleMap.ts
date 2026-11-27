@@ -3,14 +3,16 @@ import type { Roster, Team } from './types.ts';
 export type MapUnit = {
   id: string;
   memberId?: string;
+  baseSize?: number;
   label: string;
   side: 'blue' | 'red';
   number: number;
   x: number;
   y: number;
   incapacitated: boolean;
+  reserve?: boolean;
 };
-export type MapArrow = { id: string; from: string; to: string };
+export type MapArrow = { id: string; from: string; to: string; damage?: number; destroyed?: boolean; kind?: 'attack' | 'move'; fromX?: number; fromY?: number };
 export type MapFrame = {
   map: string;
   units: MapUnit[];
@@ -38,16 +40,17 @@ export function rosterUnits(
   roster: Roster,
   team: Team,
   name: (value: string) => string,
+  side: 'blue' | 'red' = 'blue',
 ): MapUnit[] {
   const existing = new Set(
     frame.units
-      .filter((unit) => unit.side === 'blue')
+      .filter((unit) => unit.side === side)
       .map((unit) => unit.memberId),
   );
   let number = Math.max(
     0,
     ...frame.units
-      .filter((unit) => unit.side === 'blue')
+      .filter((unit) => unit.side === side)
       .map((unit) => unit.number),
   );
   const added: MapUnit[] = [];
@@ -58,14 +61,15 @@ export function rosterUnits(
     if (!operative || existing.has(member.id)) continue;
     const index = number++;
     added.push({
-      id: `roster-${member.id}`,
+      id: `${side}-roster-${member.id}`,
       memberId: member.id,
       label: name(operative.opTypeName),
-      side: 'blue',
+      side,
       number,
       x: 10 + (index % 5) * 18,
-      y: 86 - Math.floor(index / 5) * 10,
+      y: side === 'blue' ? 86 - Math.floor(index / 5) * 10 : 14 + Math.floor(index / 5) * 10,
       incapacitated: false,
+      baseSize: operative.basesize,
     });
   }
   return [...frame.units, ...added];
@@ -86,6 +90,19 @@ export function moveMapUnit(
         : unit,
     ),
   };
+}
+
+export function copyUnitPositions(current: MapFrame, previous: MapFrame): MapFrame {
+  const currentIds = new Set(current.units.map((unit) => unit.id));
+  const previousById = new Map(previous.units.map((unit) => [unit.id, unit]));
+  const positioned = current.units.map((unit) => {
+    const source = previousById.get(unit.id);
+    return source ? { ...unit, x: source.x, y: source.y } : unit;
+  });
+  const missing = previous.units
+    .filter((unit) => !currentIds.has(unit.id))
+    .map((unit) => ({ ...unit, incapacitated: false, reserve: false }));
+  return { ...current, units: [...positioned, ...missing] };
 }
 
 export function removeMapUnit(frame: MapFrame, id: string): MapFrame {
