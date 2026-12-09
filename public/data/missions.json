@@ -1,11 +1,12 @@
 {
   "id": "approved-ops-2025",
   "title": "Approved Ops 2025",
-  "checked": "2026-10-14",
-  "officialUpdated": "2026-08-26",
+  "checked": "2026-12-04",
+  "officialUpdated": "2026-12-02",
   "sourceCommit": "0d5e0b370a41e4f2cc519f20ad2e853fcbd1efdb",
   "candidateSha256": "a9194ce864c18fede892fa30b31730bf0710ce2ca5db81f461a353f503a3cef1",
   "officialSource": "https://assets.warhammer-community.com/eng_kt_approved_ops_update_log-c46bfdlsms-senqgrexsi.pdf",
+  "latestUpdate": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
   "companion": "https://assets.warhammer-community.com/eng_kt_approved_ops_2025_tournament_companion-fpsaag6ryp-uwnxgflxow.pdf",
   "cards": [
     {
@@ -71,6 +72,8 @@
       "kind": "crit",
       "archetype": null,
       "status": "official-text",
+      "updateStatus": "updated",
+      "updateDate": "2026-08-26",
       "english": "5. STAKE CLAIM\nREVEAL\nAt the start of the Gambit step of each Strategy phase after the\nfirst, starting with the player with initiative, each player must\nselect both one objective marker and one of the following claims\nfor that turning point:\n•  Friendly operatives will control that objective marker at the\nend of this turning point.\n•  Enemy operatives won’t contest that objective marker at the\nend of this turning point.\nEach player cannot select each objective marker more than\nonce per battle (so they must select each objective marker once\nduring the battle).\nVICTORY POINTS\nAt the end of each turning point after the first:\n•  If friendly operatives control more objective markers than\nenemy operatives do, you score 1VP.\n• If your selected claim is true, you score 1VP.",
       "source": "https://assets.warhammer-community.com/eng_kt_approved_ops_update_log-c46bfdlsms-senqgrexsi.pdf",
       "note": "공식 2026년 8월 업데이트의 해당 카드 본문 대조 완료. 한국어는 번역 초안."
@@ -82,6 +85,8 @@
       "kind": "crit",
       "archetype": null,
       "status": "official-text",
+      "updateStatus": "updated",
+      "updateDate": "2026-08-26",
       "english": "6. ENERGY CELLS\nADDITIONAL RULES\nOperatives can perform the Pick Up Marker action upon each\nobjective marker in the following turning points:\n•  2, but you must spend an additional 2AP (that action cannot\nbe free and its AP cannot be reduced).\n•  3, but you must spend an additional 1AP (that action cannot\nbe free and its AP cannot be reduced).\n• 4 (as normal).\nWhenever an operative is carrying an objective marker, that\noperative cannot be removed and set up again more than\n6\" away.\nVICTORY POINTS\nAt the end of each turning point after the first, if friendly\noperatives control more objective markers than enemy\noperatives do, you score 1VP.\nAt the end of the battle, for each objective marker friendly\noperatives are carrying, you score 1VP.",
       "source": "https://assets.warhammer-community.com/eng_kt_approved_ops_update_log-c46bfdlsms-senqgrexsi.pdf",
       "note": "공식 2026년 8월 업데이트의 해당 카드 본문 대조 완료. 한국어는 번역 초안."
@@ -135,6 +140,8 @@
       "kind": "tac",
       "archetype": "recon",
       "status": "official-text",
+      "updateStatus": "updated",
+      "updateDate": "2026-08-26",
       "english": "FLANK\nREVEAL\nAs a STRATEGIC GAMBIT.\nADDITIONAL RULES\nDivide the killzone into two flanks (left and right) by drawing\nan imaginary line that’s just like the centreline, except it runs\nfrom the centre of each player’s killzone edge. An operative\ncontests a flank while both wholly within it and wholly within\ntheir opponent’s territory. Friendly operatives control a flank if\nthe total APL stat of those contesting it is greater than that of\nenemy operatives.\nVICTORY POINTS\nAfter you reveal this op, at the end of each turning point after the\nfirst, for each flank friendly operatives control, you score 1VP. In\nthe fourth turning point, if friendly operatives also controlled that\nflank at the end of the third turning point, you score 2VP instead.\nYou cannot score more than 2VP from this op per turning point.",
       "source": "https://assets.warhammer-community.com/eng_kt_approved_ops_update_log-c46bfdlsms-senqgrexsi.pdf",
       "note": "공식 2026년 8월 업데이트의 해당 카드 본문 대조 완료. 한국어는 번역 초안."
@@ -160,6 +167,8 @@
       "kind": "tac",
       "archetype": "recon",
       "status": "official-text",
+      "updateStatus": "updated",
+      "updateDate": "2026-08-26",
       "english": "RETRIEVAL\nREVEAL\nThe first time you score VP from this op.\nMISSION ACTION\nRETRIEVE  1AP\n  If the active operative controls an objective marker\nthat hasn’t been searched by friendly operatives,\nthat operative is now carrying one of your Retrieval\nmission markers and that objective marker has been\nsearched by friendly operatives. Friendly operatives can\nperform the Pick Up Marker action on your Retrieval\nmission markers.\n  An operative cannot perform this action during the first\nturning point, while within control range of an enemy\noperative, or if it’s already carrying a marker .\nVICTORY POINTS\nThe first time each objective marker is searched by friendly\noperatives, you score 1VP.\nAt the end of the battle, for each of your Retrieval mission\nmarkers friendly operatives are carrying, you score 1VP.",
       "source": "https://assets.warhammer-community.com/eng_kt_approved_ops_update_log-c46bfdlsms-senqgrexsi.pdf",
       "note": "공식 2026년 8월 업데이트의 해당 카드 본문 대조 완료. 한국어는 번역 초안."
@@ -227,6 +236,8 @@
       "kind": "tac",
       "archetype": "security",
       "status": "official-text",
+      "updateStatus": "updated",
+      "updateDate": "2026-08-26",
       "english": "MARTYRS\nREVEAL\nThe first time a friendly operative is incapacitated while\ncontesting an objective marker.\nADDITIONAL RULES\nWhenever a friendly operative is incapacitated while contesting\nan objective marker, that marker gains one of your Martyr\ntokens. Note that this is only the first time each operative is\nincapacitated, so if an operative is incapacitated, set back up\n(e.g. HIEROTEK CIRCLE  Reanimation Protocols) and then\nsubsequently incapacitated again, a second Martyr token cannot\nbe gained as a result.\nVICTORY POINTS\nAt the end of each turning point after the first, if friendly\noperatives contest an objective marker that has one or more of\nyour Martyr tokens, you can remove any of those tokens. For\neach token you remove in this way, you score 1VP; if friendly\noperatives also control that marker, you score 2VP instead.\nYou cannot score more than 2VP from this op per turning point.",
       "source": "https://assets.warhammer-community.com/eng_kt_approved_ops_update_log-c46bfdlsms-senqgrexsi.pdf",
       "note": "공식 2026년 8월 업데이트의 해당 카드 본문 대조 완료. 한국어는 번역 초안."
@@ -238,6 +249,8 @@
       "kind": "tac",
       "archetype": "security",
       "status": "official-text",
+      "updateStatus": "updated",
+      "updateDate": "2026-08-26",
       "english": "ENVOY\nREVEAL\nThe first time you select an envoy.\nADDITIONAL RULES\nAs a STRATEGIC GAMBIT in each turning point after the first,\nselect one friendly operative to be your envoy until the Ready\nstep of the next Strategy phase. You cannot select an operative\nyou selected during a previous turning point or an operative\nthat’s ignored for the kill op.\nVICTORY POINTS\nAt the end of each turning point after the first, if your envoy is\nwholly within enemy territory and not within control range of\nenemy operatives, you score 1VP; if this is true and your envoy\nhas not lost any wounds during that turning point, you score\n2VP instead.",
       "source": "https://assets.warhammer-community.com/eng_kt_approved_ops_update_log-c46bfdlsms-senqgrexsi.pdf",
       "note": "공식 2026년 8월 업데이트의 해당 카드 본문 대조 완료. 한국어는 번역 초안."
@@ -248,13 +261,12 @@
       "ko": "소탕 및 확보",
       "kind": "tac",
       "archetype": "seek",
-      "status": "catalog-only",
-      "english": "",
-      "source": "https://github.com/ArturoBianchi/kt-op-2025",
-      "note": "커뮤니티 이탈리아어 자료의 한국어 번역 초안 · 최신 공식 본문 대조 전.",
-      "koreanDraft": "**공개:** 목표를 contest하던 적이 처음 전투불능이 되거나 아군이 처음 확보 행동을 수행할 때 중 먼저 발생한 시점.\n\n**소탕 토큰:** 목표를 contest하는 적이 전투불능이 되면 해당 목표에 내 소탕 토큰이 없는 경우 하나를 놓습니다. 다음 전략 단계의 Ready 단계까지 유지합니다.\n\n**확보 · 1AP:** 활성 오퍼레이티브가 통제하는 목표를 이번 TP 동안 확보합니다. TP1 또는 적 통제 범위 안에서는 수행할 수 없습니다.\n\n**득점:** TP2부터 각 TP 종료 시, 내 소탕 토큰이 있는 목표를 아군이 하나 이상 통제하면 1VP. 그중 하나 이상을 확보한 상태라면 대신 2VP. TP당 최대 2VP.\n\n*공식 업데이트의 해당 문장에 불완전한 부분이 있어 커뮤니티 자료 기준으로 번역했습니다. 공식 대조는 보류 상태입니다.*",
-      "sourceText": "La prima volta che un agente nemico viene neutralizzato mentre contesta un segnalino obiettivo, o la prima volta che un agente amico esegue l'azione Liberare (qualunque avvenga prima).\n\nQuando un agente nemico che contesta un segnalino obiettivo viene neutralizzato, quel segnalino obiettivo ottiene uno dei tuoi gettoni Setacciato (se non ne ha già uno) fino alla fase di Approntamento della successiva fase di Strategia.\n\nLIBERA · 1PA\n\nUn segnalino obiettivo che l'agente attivo controlla è liberato per il punto di svolta. Un agente non può eseguire questa azione durante il primo punto di svolta, o mentre si trova entro il raggio di controllo di un agente nemico.\n\nAlla fine di ogni punto di svolta dopo il primo, se gli agenti amici controllano qualsiasi segnalino obiettivo che ha uno dei tuoi gettoni Setacciato, ottieni 1PV. Se questo è vero e uno qualsiasi di quei segnalini obiettivo è anche liberato, ottieni invece 2PV.\nNon puoi ottenere più di 2PV da questa op per punto di svolta.",
-      "sourceLanguage": "it"
+      "status": "official-text",
+      "updateStatus": "updated",
+      "updateDate": "2026-10-28",
+      "english": "SWEEP & CLEAR\n\nREVEAL\nThe first time an enemy operative is incapacitated while contesting an objective marker, or the first time a friendly operative performs the Clear action (whichever comes first).\n\nADDITIONAL RULES\nWhen an enemy operative that contests an objective marker is incapacitated, that objective marker is swept until the Ready step of the next Strategy phase.\n\nMISSION ACTION\nCLEAR — 1AP\nAn objective marker the active operative controls is cleared for the turning point.\nAn operative cannot perform this action during the first turning point, or while within control range of an enemy operative.\n\nVICTORY POINTS\nAt the end of each turning point after the first, if the centre or your opponent’s objective marker is cleared and enemy operatives do not contest that marker, you score 1VP. If that marker is also swept, you score 2VP instead.\nIf friendly operatives control an objective marker that is swept, you score 1VP.\nYou cannot score more than 2VP from this op per turning point.",
+      "source": "https://assets.warhammer-community.com/eng_28-10_kill_team_key_downloads_approved_ops_update_log-yezxhbjlbm-xg2epdenil.pdf#page=1",
+      "note": "2026년 10월 Approved Ops 공식 업데이트의 변경된 Sweep & Clear 본문을 반영했습니다. 한국어는 번역 초안."
     },
     {
       "id": "tac-seek-02",
@@ -277,9 +289,11 @@
       "kind": "tac",
       "archetype": "seek",
       "status": "official-text",
-      "english": "DOMINATE\nREVEAL\nThe first time an enemy operative is incapacitated by a\nfriendly operative.\nADDITIONAL RULES\nEach time a friendly operative incapacitates an enemy operative,\nthat friendly operative gains one of your Dominate tokens or two\nof your Dominate tokens if that enemy operative had a Wounds\nstat of 12 or more.\nVICTORY POINTS\nAt the end of the third and fourth turning point, you can remove\nDominate tokens from friendly operatives that are in the killzone\nand aren’t incapacitated. For each you remove, you score 1VP.\nYou cannot score more than 3VP from this op per turning point.",
+      "updateStatus": "updated",
+      "updateDate": "2026-12-02",
+      "english": "DOMINATE\nREVEAL\nThe first time an enemy operative is incapacitated by a\nfriendly operative.\nADDITIONAL RULES\nEach time a friendly operative incapacitates an enemy operative,\nthat friendly operative gains one of your Dominate tokens or two\nof your Dominate tokens if that enemy operative had a Wounds stat of 13 or more.\nVICTORY POINTS\nAt the end of the third and fourth turning point, you can remove\nDominate tokens from friendly operatives that are in the killzone\nand aren’t incapacitated. For each you remove, you score 1VP.\nYou cannot score more than 3VP from this op per turning point.",
       "source": "https://assets.warhammer-community.com/eng_kt_approved_ops_update_log-c46bfdlsms-senqgrexsi.pdf",
-      "note": "공식 2026년 8월 업데이트의 해당 카드 본문 대조 완료. 한국어는 번역 초안."
+      "note": "공식 본문을 기반으로 했으며 2026년 12월 2일 Wounds 기준 13+ 변경을 반영했습니다. 한국어는 번역 초안."
     },
     {
       "id": "kill-op-1",

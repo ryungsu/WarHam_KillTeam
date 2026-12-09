@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 const assets=readdirSync('dist/assets').map(f=>'assets/'+f);
 const portraits=readdirSync('dist/images/operatives').map(f=>'images/operatives/'+f);
 const maps=readdirSync('dist/images/maps').map(f=>'images/maps/'+f);
-const files=['./','index.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','data/teams.json','data/version.json','data/missions.json',...assets,...portraits,...maps];
+const files=['./','index.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','data/teams.json','data/version.json','data/missions.json','data/patch-audit-2026-12.json',...assets,...portraits,...maps];
 const cacheHash=createHash('sha256').update(JSON.stringify(files));
 for(const file of files)if(file!=='./')cacheHash.update(readFileSync('dist/'+file));
 const version=cacheHash.digest('hex').slice(0,12);

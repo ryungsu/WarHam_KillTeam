@@ -36,7 +36,6 @@ export function validate(r:Roster,t:Team):string[]{
   if(!loadouts(op).some(l=>l.length===m.loadout.length&&l.every(id=>m.loadout.includes(id))))errors.push(`${op.opTypeName}: 허용되지 않은 무장 조합`);
   if(op.abilities.some(a=>a.abilityName==='Chapter Veteran')&&(!m.veteranTactic||!op.options.some(o=>o.optionId.split('-CT-')[1]===m.veteranTactic)))errors.push(`${op.opTypeName}: 추가 챕터 전술 1개를 선택하세요.`);
  }
- if(t.killteamId==='IMP-AOD'&&ops.filter(o=>o&&['Eliminator Sniper','Heavy Intercessor Gunner'].includes(o.opTypeName)).length>1)errors.push('엘리미네이터 스나이퍼와 헤비 인터세서 거너는 합계 최대 1명입니다.');
  if(t.killteamId==='IMP-SCT'){for(const gun of ['Heavy Bolter','Missile Launcher']){
   const weapon=t.opTypes.find(o=>o.opTypeName==='Scout Heavy Gunner')?.weapons.find(w=>w.wepName===gun);
   if(weapon&&r.members.filter(m=>m.loadout.includes(weapon.wepId)).length>1)errors.push(`${gun} 중화기 사수는 1명만 선택할 수 있습니다.`);

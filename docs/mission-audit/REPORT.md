@@ -45,3 +45,25 @@
 ## 한국어 초안 보완 · 2026-10-15
 
 기존 공식 대조 7개는 유지했다. 나머지 15개에는 pinned-candidate.json의 이탈리아어 커뮤니티 본문을 기반으로 koreanDraft, sourceText, sourceLanguage=it를 추가했다. 이들은 catalog-only 상태와 빈 english를 유지하므로 공식 검증 완료로 승격되지 않는다. 원문에서 발견된 행동명 불일치 및 Sweep & Clear 공식 문장 불완전 문제는 번역 화면에 명시했다. Kill Op의 5~14명 등급표도 원문대로 보존했다. 미션 목록·전투 패널·검색에서 한국어 초안을 표시하며 공식 영문과 이탈리아어 출처를 구별한다.
+
+## 공식 변경 재대조 · 2026-12-04
+
+2026-08-26 현재 공식 Approved Ops 2025 Update Log와 Tournament Companion, 2026-10-28 업데이트 로그, 2026-12-02 GW 규칙 변경 요약을 다시 대조했다. 공식 파일 메타데이터는 `official-downloads.json`, 추출 원문은 이 폴더의 `approved-update-2026-08.txt` 및 `approved-ops-2026-10-sweep-clear.txt`에 보관한다.
+
+- 최신 공식 본문 대조는 22개 중 8개다: Stake Claim, Energy Cells, Flank, Retrieval, Martyrs, Envoy, Dominate, Sweep & Clear. 나머지 14개 본문은 커뮤니티 번역 초안이며 영문 원문 검증으로 표시하지 않는다.
+- Dominate는 2026년 8월부터 득점 토큰을 전장 안의 전투불능이 아닌 아군에게서만 제거할 수 있다. 두 토큰 기준은 당시 Wounds 12+였고, 2026-12-02 변경으로 13+가 됐다.
+- Sweep & Clear의 현재 공식 본문은 2026-10-28 변경 로그에서 가져왔다. 2026-08 버전의 변경 전 설명을 현재 규칙으로 사용하지 않는다.
+- 2026-08 공식 로그의 Octarius Ramshackle Wall 상부 방벽 Light 지형 변경을 검색 가능한 공통 규칙 힌트로 추가했다.
+- 2026-08 변경된 6개 카드에는 UPDATED와 날짜를 표시한다. Sweep & Clear는 2026-10, Dominate는 2026-12를 표시한다.
+
+2026-12-04 기준 기존 등록 8팀(Angels of Death, Scout Squad, Deathwatch, Tempestus Aquilons, Vespid Stingwings, Plague Marines, Nemesis Claw, Raveners) 외에는 추가하지 않았다. 팀별 최신 공지 변경분은 확인 가능한 범위에서 반영했으나, 각 팀의 전체 데이터카드·무기 프로필·능력·플로이·장비·편성·번역을 최신 공식 PDF 전문과 일대일 대조하는 작업은 아직 완료되지 않았다. `public/data/patch-audit-2026-12.json`에서 8팀 모두 `fullRulesVerified: false`로 유지한다.
+
+GW는 2026-12-02에 Approved Ops 2026을 출시 임박으로 소개했다. 사용자가 제공한 세 번역 PDF는 Secure Perimeter 거리가 3인치와 1인치로 서로 달라 공식 영어 원문으로 확인되기 전까지 앱 미션 데이터에 가져오지 않았다.
+
+## 2026-12-09 최신 공지 재확인
+
+2026-12-02 GW 규칙 업데이트 기준 Dominate의 추가 토큰 기준(13+ Wounds), Stun Grenade(유효 대상 2+), Deathwatch Bombard Frag Cannon(Rending), Suffer Not the Alien을 앱 데이터에 적용했다. Volkus stronghold의 작은 틈 사격 제한도 검색 가능한 공통 규칙에 추가했다. 2026-12-09 현재 GW 공지에서 더 새로운 Kill Team 규칙 업데이트는 확인되지 않았다.
+
+Approved Ops 2026은 2026-12-04 GW 공식 안내에서 6 Crit Ops, 12 Tac Ops와 Armageddon·Volkus·Tomb World 각 6개 배치도를 확인했다. 공식 다운로드 페이지는 임무팩을 공식 앱에서 제공한다고 안내하지만, 이번 검수에서는 2026 카드의 전체 영문 규칙 본문을 확보하지 못했다. 제공된 번역본 간 Secure Perimeter 거리가 1인치와 3인치로 충돌해 규칙을 추가하지 않았다.
+
+기존 등록 8팀을 유지했다. 최신 공식 공지 변경과 데이터 항목은 적용했지만, 모든 데이터카드·무기·능력·플로이·장비·편성 및 번역의 행 단위 대조는 여전히 완료되지 않아 8팀 모두 미검증으로 표시한다.

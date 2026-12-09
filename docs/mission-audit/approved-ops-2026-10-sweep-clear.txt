@@ -1,0 +1,17 @@
+SWEEP & CLEAR
+
+REVEAL
+The first time an enemy operative is incapacitated while contesting an objective marker, or the first time a friendly operative performs the Clear action (whichever comes first).
+
+ADDITIONAL RULES
+When an enemy operative that contests an objective marker is incapacitated, that objective marker is swept until the Ready step of the next Strategy phase.
+
+MISSION ACTION
+CLEAR — 1AP
+An objective marker the active operative controls is cleared for the turning point.
+An operative cannot perform this action during the first turning point, or while within control range of an enemy operative.
+
+VICTORY POINTS
+At the end of each turning point after the first, if the centre or your opponent’s objective marker is cleared and enemy operatives do not contest that marker, you score 1VP. If that marker is also swept, you score 2VP instead.
+If friendly operatives control an objective marker that is swept, you score 1VP.
+You cannot score more than 2VP from this op per turning point.

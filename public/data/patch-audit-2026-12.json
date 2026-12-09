@@ -1,0 +1,388 @@
+{
+  "edition": "Kill Team 2024 / third edition rules",
+  "reviewedAt": "2026-12-09",
+  "officialUpdateDate": "2026-12-02",
+  "officialUpdateSource": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
+  "officialDownloads": "https://www.warhammer-community.com/en-gb/downloads/kill-team/",
+  "approvedOps2026": {
+    "status": "official-release-announced-full-text-not-verified",
+    "note": "GW announced the Approved Ops 2026 pack on 2026-12-04, including 6 Crit Ops, 12 Tac Ops and layouts for Armageddon, Volkus and Tomb World. The official download page points to the Kill Team app for mission packs, but this review did not obtain the full official English card text. The user-provided Korean PDFs are not official and disagree on Secure Perimeter distance, so their mission text remains excluded.",
+    "documents": [
+      {
+        "label": "Approved Ops 2026 A4 card layout (earlier copy)",
+        "observed": "Secure Perimeter says 3 inches from the centre line"
+      },
+      {
+        "label": "Approved Ops 2026 A4 card layout (later copy)",
+        "observed": "Secure Perimeter says 1 inch from the centre line"
+      },
+      {
+        "label": "Approved Ops 2026 readable copy",
+        "observed": "Secure Perimeter says 1 inch from the centre line"
+      }
+    ],
+    "finding": "The later card PDF and readable PDF agree on 1 inch, while the earlier card PDF says 3 inches. Because the complete official English card text was not available to compare in this review, the conflicting translated rule is not imported.",
+    "officialReleaseSource": "https://www.warhammer-community.com/en-gb/articles/kgxjgcwa/shake-up-your-games-with-kill-team-approved-ops-2026/"
+  },
+  "commonChanges": [
+    {
+      "id": "approved-ops-dominate-in-killzone-august",
+      "status": "updated",
+      "name": "Dominate · 2026-08 득점 자격",
+      "before": "Tokens could be removed from eligible friendly operatives regardless of whether they were in the killzone.",
+      "after": "Tokens can only be removed from friendly operatives in the killzone that aren’t incapacitated. The two-token threshold was then updated from 12+ to 13+ on 2026-12-02.",
+      "source": "https://assets.warhammer-community.com/eng_kt_approved_ops_update_log-c46bfdlsms-senqgrexsi.pdf",
+      "applied": true
+    },
+    {
+      "id": "approved-ops-2025-dominate",
+      "status": "updated",
+      "name": "Dominate",
+      "before": "A target with 12 or more Wounds grants two Dominate tokens.",
+      "after": "A target with 13 or more Wounds grants two Dominate tokens.",
+      "source": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
+      "applied": true
+    },
+    {
+      "id": "universal-stun-grenade",
+      "status": "updated",
+      "name": "Stun Grenade",
+      "before": "A stun test reduces APL on a D6 roll of 3+.",
+      "after": "A stun test reduces APL on a D6 roll of 2+.",
+      "source": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
+      "applied": true
+    },
+    {
+      "id": "volkus-stronghold-gap",
+      "status": "updated",
+      "name": "Volkus stronghold gap",
+      "before": "The small gap could be used to shoot through to the other floor.",
+      "after": "You cannot shoot through this small gap to the other floor in either direction.",
+      "source": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
+      "applied": true
+    },
+    {
+      "id": "killzone-tomb-world-terrain-october",
+      "status": "updated",
+      "name": "Tomb World terrain and wall segments",
+      "before": "Tomb World had special wall/pillar cover exceptions.",
+      "after": "Those terrain exceptions were removed; use standard Kill Team terrain rules for all Tomb World parts.",
+      "source": "https://www.warhammer-community.com/en-gb/articles/k04goqrk/kill-team-october-update/",
+      "applied": true
+    },
+    {
+      "id": "killzone-vantage-cover-from-below-october",
+      "status": "updated",
+      "name": "Vantage cover when shot from below",
+      "before": "The PDF had fewer examples for determining cover from below.",
+      "after": "New examples clarify Light/Heavy cover by rampart category and the attacker’s targeting line.",
+      "source": "https://www.warhammer-community.com/en-gb/articles/k04goqrk/kill-team-october-update/",
+      "applied": true
+    },
+    {
+      "id": "core-ladder-span-reposition-october",
+      "status": "updated",
+      "name": "Ladder maximum span during Reposition",
+      "before": "It was unclear whether one Reposition could extend a ladder beyond its maximum span to reach a higher ledge.",
+      "after": "The October clarification does not allow using a ladder to exceed its maximum span in one Reposition to reach a higher ledge.",
+      "source": "https://www.warhammer-community.com/en-gb/articles/k04goqrk/kill-team-october-update/",
+      "applied": true
+    },
+    {
+      "id": "core-restricted-actions-breach-october",
+      "status": "updated",
+      "name": "Restricted actions · Breach exception",
+      "before": "Restricted-action abilities explicitly allowed Operate Hatch in Tomb World.",
+      "after": "The October update also allows those rules to perform Breach.",
+      "source": "https://www.warhammer-community.com/en-gb/articles/k04goqrk/kill-team-october-update/",
+      "applied": true
+    },
+    {
+      "id": "octarius-ramshackle-wall-light-upper-rampart-august",
+      "status": "updated",
+      "name": "Octarius Ramshackle Wall · 2026-08",
+      "before": "The official update log did not specify the upper rampart terrain category.",
+      "after": "The upper rampart is Light terrain.",
+      "source": "https://assets.warhammer-community.com/eng_kt_approved_ops_update_log-c46bfdlsms-senqgrexsi.pdf",
+      "applied": true
+    },
+    {
+      "id": "approved-ops-sweep-clear-october",
+      "status": "updated",
+      "name": "Sweep & Clear",
+      "before": "VP text awarded points for any objective marker controlled by friendly operatives with a Sweep token; the additional-rules text was incomplete in the imported community translation.",
+      "after": "The official October update defines the swept duration and scores cleared centre/opponent markers separately from any controlled swept marker; at most 2VP per turning point.",
+      "source": "https://assets.warhammer-community.com/eng_28-10_kill_team_key_downloads_approved_ops_update_log-yezxhbjlbm-xg2epdenil.pdf#page=1",
+      "applied": true
+    }
+  ],
+  "teams": [
+    {
+      "id": "IMP-AOD",
+      "name": "Angels of Death",
+      "latestOfficialSourceDate": "2026-01-28",
+      "source": "https://assets.warhammer-community.com/eng_28-01_kill_team_team_rules_angels_of_death-g1xsdrmgpd-t1j6hagnfi.pdf",
+      "decemberArticleChange": "none-listed",
+      "fullRulesVerified": false
+    },
+    {
+      "id": "IMP-DW",
+      "name": "Deathwatch",
+      "latestOfficialSourceDate": "2026-12-02",
+      "source": "https://assets.warhammer-community.com/eng_02-12_kt_team_rules_deathwatch-qxpeepdfhx-ztib6txakz.pdf",
+      "decemberArticleChange": "updated-and-applied",
+      "fullRulesVerified": false
+    },
+    {
+      "id": "CHAOS-NC",
+      "name": "Nemesis Claw",
+      "latestOfficialSourceDate": "2026-10-28",
+      "source": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_nemesis_claw-ybccnd9qcw-2c6utdqxa5.pdf",
+      "decemberArticleChange": "none-listed",
+      "fullRulesVerified": false
+    },
+    {
+      "id": "CHAOS-PM",
+      "name": "Plague Marines",
+      "latestOfficialSourceDate": "2026-10-28",
+      "source": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_plague_marines-g24es2y2sf-w099ltpkoa.pdf",
+      "decemberArticleChange": "none-listed",
+      "fullRulesVerified": false
+    },
+    {
+      "id": "TYR-RAV",
+      "name": "Raveners",
+      "latestOfficialSourceDate": "2026-10-28",
+      "source": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf",
+      "decemberArticleChange": "none-listed",
+      "fullRulesVerified": false
+    },
+    {
+      "id": "IMP-SCT",
+      "name": "Scout Squad",
+      "latestOfficialSourceDate": "2026-04-29",
+      "source": "https://assets.warhammer-community.com/eng_29-04_kt_teamrules_scout_squad-gsh9kmjzgi-cx2xtxmp8b.pdf",
+      "decemberArticleChange": "none-listed",
+      "fullRulesVerified": false
+    },
+    {
+      "id": "IMP-TEMPAQ",
+      "name": "Tempestus Aquilons",
+      "latestOfficialSourceDate": "Update 1.2 · date unconfirmed",
+      "source": "https://assets.warhammer-community.com/eng_30-xbempw6fdx-abdphtvsgq.pdf",
+      "decemberArticleChange": "none-listed",
+      "fullRulesVerified": false
+    },
+    {
+      "id": "TAU-VESP",
+      "name": "Vespid Stingwings",
+      "latestOfficialSourceDate": "2026-10-28",
+      "source": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_vespid_stingwings-nlzpwv7uek-hi7rw05vox.pdf",
+      "decemberArticleChange": "none-listed",
+      "fullRulesVerified": false
+    }
+  ],
+  "teamChanges": [
+    {
+      "id": "scout-april-guidance-experience",
+      "teamId": "IMP-SCT",
+      "status": "updated",
+      "name": "Sergeant · Guidance and Experience",
+      "before": "The selection timing was not restricted to once during each of this operative’s activations.",
+      "after": "Once during each of this operative’s activations, select one other friendly Scout operative in the killzone.",
+      "source": "https://assets.warhammer-community.com/eng_29-04_kt_teamrules_scout_squad-gsh9kmjzgi-cx2xtxmp8b.pdf#page=8",
+      "applied": true
+    },
+    {
+      "id": "scout-april-heavy-bipod-move",
+      "teamId": "IMP-SCT",
+      "status": "updated",
+      "name": "Heavy Weapon Bipod · Heavy Gunner ability",
+      "before": "Heavy Weapon Bipod was faction equipment.",
+      "after": "That equipment was deleted; the rule is now a Heavy Gunner additional ability.",
+      "source": "https://assets.warhammer-community.com/eng_29-04_kt_teamrules_scout_squad-gsh9kmjzgi-cx2xtxmp8b.pdf#page=8",
+      "applied": true
+    },
+    {
+      "id": "scout-april-tactical-vox-link",
+      "teamId": "IMP-SCT",
+      "status": "new",
+      "name": "Faction equipment · Tactical Vox-link",
+      "before": "Not present.",
+      "after": "Added as faction equipment.",
+      "source": "https://assets.warhammer-community.com/eng_29-04_kt_teamrules_scout_squad-gsh9kmjzgi-cx2xtxmp8b.pdf#page=8",
+      "applied": true
+    },
+    {
+      "id": "plague-virulent-poison-january-26",
+      "teamId": "CHAOS-PM",
+      "status": "updated",
+      "name": "Virulent Poison · 선택지 2개",
+      "before": "The ploy only offered the nearby/visible target option.",
+      "after": "Choose the nearby/visible target option or roll 2D6 to give a Poison token to an enemy within 7\" on 7+.",
+      "source": "https://assets.warhammer-community.com/eng_28-01_kt_teamrules_plague_marines-yldp8quqtd-6rufhbcor4.pdf#page=7",
+      "applied": true
+    },
+    {
+      "id": "plague-poison-vents-march-26",
+      "teamId": "CHAOS-PM",
+      "status": "updated",
+      "name": "Poison Vents",
+      "before": "An enemy without a Poison token could gain one on a D3 roll of 3.",
+      "after": "A tokenless enemy can gain a token on 3; an enemy that already has one takes D3 damage instead of 1.",
+      "source": "https://assets.warhammer-community.com/eng_01-04_kt_teamrules_plague_marines_online_rules-2x2uvfovpw-ituayw6kdd.pdf#page=7",
+      "applied": true
+    },
+    {
+      "id": "plague-fighter-heavy-gunner-bolt-pistol-april-26",
+      "teamId": "CHAOS-PM",
+      "status": "updated",
+      "name": "Fighter & Heavy Gunner · Bolt pistol",
+      "before": "Bolt pistol absent from these operative weapon lists.",
+      "after": "Bolt pistol added to both operative weapon lists.",
+      "source": "https://assets.warhammer-community.com/eng_29-04_kt_teamrules_plague_marines-liggy6zl51-fa8nryqey9.pdf#page=7",
+      "applied": true
+    },
+    {
+      "id": "aquilons-update-1-2-selection-cap",
+      "teamId": "IMP-TEMPAQ",
+      "status": "updated",
+      "name": "Team selection · Gunner / Marksman / Servo-Sentry",
+      "before": "Combined maximum of three of these operatives.",
+      "after": "Update 1.2 deletes the combined maximum; normal per-operative selection limits still apply.",
+      "source": "https://assets.warhammer-community.com/eng_30-xbempw6fdx-abdphtvsgq.pdf#page=12",
+      "applied": true
+    },
+    {
+      "id": "aquilons-hot-drop-update-1-2",
+      "teamId": "IMP-TEMPAQ",
+      "status": "updated",
+      "name": "Hot Drop · Vantage drop condition",
+      "before": "The earlier wording required the operative to have landed or dropped from Vantage terrain.",
+      "after": "It also applies to an operative wholly within the opponent’s territory.",
+      "source": "https://assets.warhammer-community.com/eng_30-xbempw6fdx-abdphtvsgq.pdf#page=12",
+      "applied": true
+    },
+    {
+      "id": "aquilons-maintain-momentum-previous-errata",
+      "teamId": "IMP-TEMPAQ",
+      "status": "updated",
+      "name": "Maintain Momentum · ready enemy condition",
+      "before": "The old wording did not specify shooting against or fighting against a ready enemy operative.",
+      "after": "It applies when shooting against or fighting against a ready enemy operative.",
+      "source": "https://assets.warhammer-community.com/eng_30-xbempw6fdx-abdphtvsgq.pdf#page=12",
+      "applied": true
+    },
+    {
+      "id": "aquilons-drop-and-secure-previous-errata",
+      "teamId": "IMP-TEMPAQ",
+      "status": "updated",
+      "name": "Drop and Secure · duration",
+      "before": "Control benefit had no explicit end at the next TP Ready step.",
+      "after": "The control benefit lasts until the Ready step of the next turning point.",
+      "source": "https://assets.warhammer-community.com/eng_30-xbempw6fdx-abdphtvsgq.pdf#page=12",
+      "applied": true
+    },
+    {
+      "id": "aquilons-dagger-ceaseless-update-1-2",
+      "teamId": "IMP-TEMPAQ",
+      "status": "updated",
+      "name": "Precursor · Tempestus Dagger",
+      "before": "No weapon rule listed.",
+      "after": "Ceaseless added.",
+      "source": "https://assets.warhammer-community.com/eng_30-xbempw6fdx-abdphtvsgq.pdf#page=12",
+      "applied": true
+    },
+    {
+      "id": "nemesis-claw-october-black-hunt",
+      "teamId": "CHAOS-NC",
+      "status": "updated",
+      "name": "The Black Hunt · wounded at action start",
+      "before": "Target condition did not specify that it was already wounded at the start of the action.",
+      "after": "The target must have been wounded at the start of the action.",
+      "source": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_nemesis_claw-ybccnd9qcw-2c6utdqxa5.pdf#page=9",
+      "applied": true
+    },
+    {
+      "id": "nemesis-claw-mimicry-dash-rules-commentary",
+      "teamId": "CHAOS-NC",
+      "status": "updated",
+      "name": "Disconcerting Mimicry · forced Dash",
+      "before": "It was unclear whether the opponent’s rules could affect the Dash.",
+      "after": "Rules Commentary says the opponent’s Dash rules do not apply.",
+      "source": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_nemesis_claw-ybccnd9qcw-2c6utdqxa5.pdf#page=9",
+      "applied": true
+    },
+    {
+      "id": "raveners-subterranean-ambush-setup-faq",
+      "teamId": "TYR-RAV",
+      "status": "updated",
+      "name": "Subterranean Ambush · removed and set up target",
+      "before": "The interaction with an enemy removed and set up during its move was not recorded.",
+      "after": "Rules Commentary says the Tremorscythe cannot interrupt that activation (including Fly or Tomb World Teleport cases).",
+      "source": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf#page=8",
+      "applied": true
+    },
+    {
+      "id": "vespid-evasive-drone-breach-exception",
+      "teamId": "TAU-VESP",
+      "status": "updated",
+      "name": "Oversight Drone · Evasive Drone",
+      "before": "The action restriction listed only Aerial Guidance, Charge, Dash, Fall Back, Fight and Reposition.",
+      "after": "The October update allows the restricted-action rules to perform Breach; Operate Hatch remains allowed.",
+      "source": "https://www.warhammer-community.com/en-gb/articles/k04goqrk/kill-team-october-update/",
+      "applied": true
+    },
+    {
+      "id": "angels-remove-sniper-heavy-gunner-cap",
+      "teamId": "IMP-AOD",
+      "status": "updated",
+      "name": "Team selection · Eliminator Sniper + Heavy Intercessor Gunner",
+      "before": "The two operatives had a combined limit of one.",
+      "after": "The January ’26 errata deletes that restriction; each can be selected once under the normal operative uniqueness rule.",
+      "source": "https://assets.warhammer-community.com/eng_28-01_kill_team_team_rules_angels_of_death-g1xsdrmgpd-t1j6hagnfi.pdf",
+      "applied": true
+    },
+    {
+      "id": "angels-heavy-intercessor-bolt-pistol",
+      "teamId": "IMP-AOD",
+      "status": "updated",
+      "name": "Heavy Intercessor Gunner · Bolt pistol",
+      "before": "Bolt pistol absent from the weapon list.",
+      "after": "Bolt pistol included in the Heavy Intercessor Gunner weapon list.",
+      "source": "https://assets.warhammer-community.com/eng_28-01_kill_team_team_rules_angels_of_death-g1xsdrmgpd-t1j6hagnfi.pdf",
+      "applied": true
+    },
+    {
+      "id": "deathwatch-advanced-omni-scrambler-completed-activation",
+      "teamId": "IMP-DW",
+      "status": "updated",
+      "name": "Disruptor · Advanced Omni-Scrambler",
+      "before": "Your opponent has activated a number of enemy operatives equal to the D6 result.",
+      "after": "Your opponent has completed the activation of a number of enemy operatives equal to the D6 result.",
+      "source": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_deathwatch-eckqbvjgev-xx8idxaee1.pdf#page=8",
+      "applied": true
+    },
+    {
+      "id": "deathwatch-frag-cannon-rending",
+      "teamId": "IMP-DW",
+      "status": "updated",
+      "name": "Bombard · Frag Cannon (Shell)",
+      "before": "Piercing 1",
+      "after": "Piercing 1, Rending",
+      "source": "https://assets.warhammer-community.com/eng_02-12_kt_team_rules_deathwatch-qxpeepdfhx-ztib6txakz.pdf",
+      "applied": true
+    },
+    {
+      "id": "deathwatch-suffer-not-alien",
+      "teamId": "IMP-DW",
+      "status": "updated",
+      "name": "Suffer Not the Alien",
+      "before": "Only applies against targets with neither CHAOS nor IMPERIUM; re-roll any attack dice.",
+      "after": "Applies against targets without IMPERIUM. Gain Ceaseless; if the target also lacks CHAOS, gain Relentless instead.",
+      "source": "https://assets.warhammer-community.com/eng_02-12_kt_team_rules_deathwatch-qxpeepdfhx-ztib6txakz.pdf",
+      "applied": true
+    }
+  ],
+  "auditLimit": "As of 2026-12-09, official update announcements and the listed current team source documents were checked for all eight registered teams, and the confirmed December changes are applied. A complete operative-by-operative comparison of every datasheet, weapon profile, faction rule, ploy, equipment option, composition restriction and Korean translation against every current PDF is not complete; no team is marked fully verified."
+}
