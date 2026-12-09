@@ -384,5 +384,27 @@
       "applied": true
     }
   ],
+  "dataCorrections": [
+    {
+      "id": "nemesis-in-midnight-clad-leading-letter",
+      "teamId": "CHAOS-NC",
+      "status": "fixed",
+      "name": "In Midnight Clad · 누락된 첫 글자",
+      "before": "- t’s within 1\" of Heavy terrain…",
+      "after": "- It’s within 1\" of Heavy terrain…",
+      "source": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_nemesis_claw-ybccnd9qcw-2c6utdqxa5.pdf",
+      "applied": true
+    },
+    {
+      "id": "plague-marine-flail-copy-typo",
+      "teamId": "CHAOS-PM",
+      "status": "fixed",
+      "name": "Flail · 문장 오타",
+      "before": "each other operative that iss both visible to and within 2\"",
+      "after": "each other operative that’s both visible to and within 2\"",
+      "source": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_plague_marines-g24es2y2sf-w099ltpkoa.pdf",
+      "applied": true
+    }
+  ],
   "auditLimit": "As of 2026-12-09, official update announcements and the listed current team source documents were checked for all eight registered teams, and the confirmed December changes are applied. A complete operative-by-operative comparison of every datasheet, weapon profile, faction rule, ploy, equipment option, composition restriction and Korean translation against every current PDF is not complete; no team is marked fully verified."
 }

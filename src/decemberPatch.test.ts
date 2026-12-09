@@ -27,6 +27,7 @@ test('December Deathwatch changes appear in the operative data and ploy text',()
  assert.match(shell.WR,/Rending/);
  const ploy=dw.ploys.find(p=>p.ployId==='IMP-DW-T-SNTA')!;
  assert.match(ploy.description,/doesn’t have the IMPERIUM keyword/);
+ assert.doesNotMatch(ploy.description,/doesn’t have the CHAOS or IMPERIUM keyword/);
  assert.match(ploy.description,/Ceaseless/);
  assert.match(ploy.description,/Relentless/);
  const disruptor=dw.opTypes.find(o=>o.opTypeName==='Disruptor')!;
@@ -74,6 +75,21 @@ test('official team update checks cover all registered-team deltas',()=>{
  assert.match(readFileSync(new URL('./expansionTranslations.ts',import.meta.url),'utf8'),/'TYR-RAV:Subterranean Ambush'.*제거 후 재배치/s);
 });
 
+test('official team rule text corrections stay readable and source-aligned',()=>{
+ const nc=teams.find(t=>t.killteamId==='CHAOS-NC')!;
+ const midnight=nc.opTypes.flatMap(o=>o.abilities).filter(a=>a.abilityName==='In Midnight Clad');
+ assert.ok(midnight.length>0);
+ for(const ability of midnight){
+  assert.match(ability.description,/- It’s within 1" of Heavy terrain/);
+  assert.doesNotMatch(ability.description,/- t’s within 1"/);
+ }
+ const pm=teams.find(t=>t.killteamId==='CHAOS-PM')!;
+ const flail=pm.opTypes.find(o=>o.opTypeName==='Plague Marine Fighter')!.abilities.find(a=>a.abilityName==='Flail')!;
+ assert.match(flail.description,/that’s both visible to and within 2"/);
+ assert.doesNotMatch(flail.description,/iss both/);
+ assert.ok(audit.dataCorrections?.length&&audit.dataCorrections.every((c:any)=>c.applied&&c.source.startsWith('https://assets.warhammer-community.com/')));
+});
+
 test('every generated universal stun supply uses the current 2+ test',()=>{
  for(const team of teams){
   const stun=team.equipments.filter(e=>/STUN GRENADE/i.test(e.description));
@@ -92,8 +108,8 @@ test('audit lists all registered teams and never marks an incomplete team fully 
  assert.ok(audit.teams.every((t:any)=>t.source.startsWith('https://assets.warhammer-community.com/')));
  assert.ok(audit.teams.every((t:any)=>teamSources[t.id]===t.source), 'team source registry matches audit manifest');
  assert.ok(audit.teams.every((t:any)=>t.fullRulesVerified===false));
- assert.match(audit.auditLimit,/has not yet been completed/);
- assert.equal(audit.approvedOps2026.status,'unofficial-translation-unverified');
+ assert.match(audit.auditLimit,/not complete/);
+ assert.equal(audit.approvedOps2026.status,'official-release-announced-full-text-not-verified');
  assert.ok(audit.commonChanges.filter((c:any)=>c.applied).length>=3);
  assert.ok(audit.teamChanges.filter((c:any)=>c.applied).length>=6);
 });

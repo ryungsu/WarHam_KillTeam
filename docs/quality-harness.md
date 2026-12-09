@@ -20,6 +20,7 @@ node scripts/verify.mjs
 | 약어는 되지만 본문 링크가 없음 | 실제 RuleMarkdown 서버 렌더링에서 규칙 버튼 확인, 고정 회귀 예시와 데이터 기반 검사 병행 |
 | Poison 설명이 다른 팀과 섞임 | 팀 범위 규칙 사전 사용, 플레이그 마린과 래버너의 Poison ID·설명 분리 검사 |
 | 일부 요원만 옛 Toxic 문구 | 동일 팀의 공유 규칙 원문 일관성 검사 |
+| 공식 영문 규칙의 전사 오타 | 근거 PDF와 대조해 확정한 반복 문구를 회귀 검사하고, 오류 수정 이력을 기록 |
 | 래버너 능력 탭이 비어 있음 | 화면이 사용하는 referenceAbilities 함수로 계약에 명시한 공통 규칙 노출 검사 |
 | 데이터시트 능력 누락 | 실제 CompactDatasheet를 모든 요원에 대해 렌더링하고 표시된 능력 수 대조 |
 | 한국어 누락 | 팀·요원 명칭 및 모든 능력·플로이·진영 장비의 번역 누락 검사 |
@@ -30,7 +31,7 @@ node scripts/verify.mjs
 
 ## 2026년 12월 패치 검수
 
-`public/data/patch-audit-2026-12.json`이 날짜·공식 출처·변경 전후·앱 반영 여부·팀별 검수 상태를 보관하는 기준 기록이다. 현재 등록된 8팀 모두 이 목록에 포함되며, `fullRulesVerified`를 true로 바꾸려면 데이터카드·무기·팩션 규칙·플로이·장비·편성 조건과 한국어를 팀별 최신 공식 PDF에 대조해야 한다. 2026-12-04 현재 어떤 팀도 전체 대조 완료로 표시하지 않는다.
+`public/data/patch-audit-2026-12.json`이 날짜·공식 출처·변경 전후·앱 반영 여부·팀별 검수 상태를 보관하는 기준 기록이다. 현재 등록된 8팀 모두 이 목록에 포함되며, `fullRulesVerified`를 true로 바꾸려면 데이터카드·무기·팩션 규칙·플로이·장비·편성 조건과 한국어를 팀별 최신 공식 PDF에 대조해야 한다. 2026-12-09 현재 어떤 팀도 전체 대조 완료로 표시하지 않는다.
 
 회귀 테스트는 공식 2026-12-02 공지에서 확인되는 다음 변화를 생성 데이터에 적용했는지 확인한다.
 
@@ -39,8 +40,9 @@ node scripts/verify.mjs
 - Volkus 요새의 작은 틈을 통해 다른 층으로 사격할 수 없다는 공통 규칙.
 - Deathwatch Bombard Frag Cannon (Shell)에 Rending 추가.
 - Deathwatch Suffer Not the Alien의 비제국 대상 조건과 Ceaseless / Relentless 효과.
+- Nemesis Claw In Midnight Clad 반복 문구와 Plague Marines Flail 설명의 영문 전사 오타 수정.
 
-사용자가 제공한 Approved Ops 2026 번역 PDF는 판본 간 Secure Perimeter 거리가 3인치와 1인치로 달라 앱 데이터로 가져오지 않았다. 공식 영어 PDF와 대조해 해결되기 전까지 `unofficial-translation-unverified` 상태를 유지한다.
+2026-12-04 공식 발표에서 Approved Ops 2026의 6 Crit Ops, 12 Tac Ops 및 Armageddon·Volkus·Tomb World 각 6개 배치도를 확인했다. GW 다운로드 페이지는 미션팩을 Kill Team 공식 앱에서 제공한다고 안내하지만, 이번 검수에서는 카드 전체의 공식 영문 본문을 확보하지 못했다. 사용자가 제공한 번역 PDF는 Secure Perimeter 거리가 3인치와 1인치로 충돌하므로 앱 데이터에 넣지 않고 `official-release-announced-full-text-not-verified` 상태로 기록한다.
 
 ## 하네스 자체 검증
 

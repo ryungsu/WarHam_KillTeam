@@ -17794,7 +17794,7 @@
             "opTypeId": "CHAOS-NC-VIS",
             "abilityName": "In Midnight Clad",
             "AP": null,
-            "description": "Whenever an enemy operative is shooting a friendly NEMESIS CLAW operative, that friendly operative is obscured if both of the following are true:\n\n- It is more than 8\" from enemy operatives it is visible to.\n- t’s within 1\" of Heavy terrain that’s not lower than it, or any part of its base is underneath Vantage terrain.",
+            "description": "Whenever an enemy operative is shooting a friendly NEMESIS CLAW operative, that friendly operative is obscured if both of the following are true:\n\n- It is more than 8\" from enemy operatives it is visible to.\n- It’s within 1\" of Heavy terrain that’s not lower than it, or any part of its base is underneath Vantage terrain.",
             "isFactionRule": true
           },
           {
@@ -17928,7 +17928,7 @@
             "opTypeId": "CHAOS-NC-FRM",
             "abilityName": "In Midnight Clad",
             "AP": null,
-            "description": "Whenever an enemy operative is shooting a friendly NEMESIS CLAW operative, that friendly operative is obscured if both of the following are true:\n\n- It is more than 8\" from enemy operatives it is visible to.\n- t’s within 1\" of Heavy terrain that’s not lower than it, or any part of its base is underneath Vantage terrain.",
+            "description": "Whenever an enemy operative is shooting a friendly NEMESIS CLAW operative, that friendly operative is obscured if both of the following are true:\n\n- It is more than 8\" from enemy operatives it is visible to.\n- It’s within 1\" of Heavy terrain that’s not lower than it, or any part of its base is underneath Vantage terrain.",
             "isFactionRule": true
           },
           {
@@ -18094,7 +18094,7 @@
             "opTypeId": "CHAOS-NC-GNR",
             "abilityName": "In Midnight Clad",
             "AP": null,
-            "description": "Whenever an enemy operative is shooting a friendly NEMESIS CLAW operative, that friendly operative is obscured if both of the following are true:\n\n- It is more than 8\" from enemy operatives it is visible to.\n- t’s within 1\" of Heavy terrain that’s not lower than it, or any part of its base is underneath Vantage terrain.",
+            "description": "Whenever an enemy operative is shooting a friendly NEMESIS CLAW operative, that friendly operative is obscured if both of the following are true:\n\n- It is more than 8\" from enemy operatives it is visible to.\n- It’s within 1\" of Heavy terrain that’s not lower than it, or any part of its base is underneath Vantage terrain.",
             "isFactionRule": true
           }
         ],
@@ -18234,7 +18234,7 @@
             "opTypeId": "CHAOS-NC-HGNR",
             "abilityName": "In Midnight Clad",
             "AP": null,
-            "description": "Whenever an enemy operative is shooting a friendly NEMESIS CLAW operative, that friendly operative is obscured if both of the following are true:\n\n- It is more than 8\" from enemy operatives it is visible to.\n- t’s within 1\" of Heavy terrain that’s not lower than it, or any part of its base is underneath Vantage terrain.",
+            "description": "Whenever an enemy operative is shooting a friendly NEMESIS CLAW operative, that friendly operative is obscured if both of the following are true:\n\n- It is more than 8\" from enemy operatives it is visible to.\n- It’s within 1\" of Heavy terrain that’s not lower than it, or any part of its base is underneath Vantage terrain.",
             "isFactionRule": true
           }
         ],
@@ -18302,7 +18302,7 @@
             "opTypeId": "CHAOS-NC-SCR",
             "abilityName": "In Midnight Clad",
             "AP": null,
-            "description": "Whenever an enemy operative is shooting a friendly NEMESIS CLAW operative, that friendly operative is obscured if both of the following are true:\n\n- It is more than 8\" from enemy operatives it is visible to.\n- t’s within 1\" of Heavy terrain that’s not lower than it, or any part of its base is underneath Vantage terrain.",
+            "description": "Whenever an enemy operative is shooting a friendly NEMESIS CLAW operative, that friendly operative is obscured if both of the following are true:\n\n- It is more than 8\" from enemy operatives it is visible to.\n- It’s within 1\" of Heavy terrain that’s not lower than it, or any part of its base is underneath Vantage terrain.",
             "isFactionRule": true
           },
           {
@@ -18398,7 +18398,7 @@
             "opTypeId": "CHAOS-NC-SKT",
             "abilityName": "In Midnight Clad",
             "AP": null,
-            "description": "Whenever an enemy operative is shooting a friendly NEMESIS CLAW operative, that friendly operative is obscured if both of the following are true:\n\n- It is more than 8\" from enemy operatives it is visible to.\n- t’s within 1\" of Heavy terrain that’s not lower than it, or any part of its base is underneath Vantage terrain.",
+            "description": "Whenever an enemy operative is shooting a friendly NEMESIS CLAW operative, that friendly operative is obscured if both of the following are true:\n\n- It is more than 8\" from enemy operatives it is visible to.\n- It’s within 1\" of Heavy terrain that’s not lower than it, or any part of its base is underneath Vantage terrain.",
             "isFactionRule": true
           },
           {
@@ -18502,7 +18502,7 @@
             "opTypeId": "CHAOS-NC-VEN",
             "abilityName": "In Midnight Clad",
             "AP": null,
-            "description": "Whenever an enemy operative is shooting a friendly NEMESIS CLAW operative, that friendly operative is obscured if both of the following are true:\n\n- It is more than 8\" from enemy operatives it is visible to.\n- t’s within 1\" of Heavy terrain that’s not lower than it, or any part of its base is underneath Vantage terrain.",
+            "description": "Whenever an enemy operative is shooting a friendly NEMESIS CLAW operative, that friendly operative is obscured if both of the following are true:\n\n- It is more than 8\" from enemy operatives it is visible to.\n- It’s within 1\" of Heavy terrain that’s not lower than it, or any part of its base is underneath Vantage terrain.",
             "isFactionRule": true
           }
         ],
@@ -18630,7 +18630,7 @@
             "opTypeId": "CHAOS-NC-WAR",
             "abilityName": "In Midnight Clad",
             "AP": null,
-            "description": "Whenever an enemy operative is shooting a friendly NEMESIS CLAW operative, that friendly operative is obscured if both of the following are true:\n\n- It is more than 8\" from enemy operatives it is visible to.\n- t’s within 1\" of Heavy terrain that’s not lower than it, or any part of its base is underneath Vantage terrain.",
+            "description": "Whenever an enemy operative is shooting a friendly NEMESIS CLAW operative, that friendly operative is obscured if both of the following are true:\n\n- It is more than 8\" from enemy operatives it is visible to.\n- It’s within 1\" of Heavy terrain that’s not lower than it, or any part of its base is underneath Vantage terrain.",
             "isFactionRule": true
           }
         ],
@@ -22485,7 +22485,7 @@
             "opTypeId": "CHAOS-PM-FTR",
             "abilityName": "Flail",
             "AP": 1,
-            "description": "Inflict D3+2 damage on each other operative that iss both visible to and within 2\" of this operative.\nRoll separately for each: if it is an enemy operative, if the D3 result is a 3, that enemy operative also gains one of your Poison tokens (if it doesn’t already have one).   \nFor the purposes of action restrictions and the Astartes faction rule, this action is treated as a Fight action.  \nThis operative cannot perform this action while it has a Conceal order.",
+            "description": "Inflict D3+2 damage on each other operative that’s both visible to and within 2\" of this operative.\nRoll separately for each: if it is an enemy operative, if the D3 result is a 3, that enemy operative also gains one of your Poison tokens (if it doesn’t already have one).   \nFor the purposes of action restrictions and the Astartes faction rule, this action is treated as a Fight action.  \nThis operative cannot perform this action while it has a Conceal order.",
             "isFactionRule": false
           }
         ],

@@ -1,12 +1,12 @@
 import {useEffect,useState} from 'react';
 import './patchAudit.css';
 
-type Change={id:string;teamId?:string;name:string;before:string;after:string;source:string;status:'updated'|'new';applied:boolean};
+type Change={id:string;teamId?:string;name:string;before:string;after:string;source:string;status:'updated'|'new'|'fixed';applied:boolean};
 type TeamAudit={id:string;name:string;latestOfficialSourceDate:string;source:string;decemberArticleChange:string;fullRulesVerified:boolean};
-type Audit={reviewedAt:string;officialUpdateDate:string;officialUpdateSource:string;officialDownloads:string;approvedOps2026:{status:string;note:string;documents:{label:string;observed:string}[];finding:string;officialReleaseSource:string};commonChanges:Change[];teams:TeamAudit[];teamChanges:Change[];auditLimit:string};
+type Audit={reviewedAt:string;officialUpdateDate:string;officialUpdateSource:string;officialDownloads:string;approvedOps2026:{status:string;note:string;documents:{label:string;observed:string}[];finding:string;officialReleaseSource:string};commonChanges:Change[];teams:TeamAudit[];teamChanges:Change[];dataCorrections?:Change[];auditLimit:string};
 
-export function PatchBadge({status='updated'}:{status?:'updated'|'new'}){
- return <span className={`patch-badge patch-badge-${status}`} aria-label={status==='new'?'신규 규칙':'업데이트 규칙'}>{status==='new'?'NEW':'UPDATED'}</span>;
+export function PatchBadge({status='updated'}:{status?:'updated'|'new'|'fixed'}){
+ return <span className={`patch-badge patch-badge-${status}`} aria-label={status==='new'?'신규 규칙':status==='fixed'?'데이터 오류 수정':'업데이트 규칙'}>{status==='new'?'NEW':status==='fixed'?'FIXED':'UPDATED'}</span>;
 }
 
 export function PatchAuditPanel(){
@@ -21,6 +21,7 @@ export function PatchAuditPanel(){
   <h3>팀별 확인 현황 <small>{audit.teams.length}팀</small></h3>
   <div className="patch-team-list">{audit.teams.map(team=><details className="patch-team" key={team.id}><summary><span><strong>{team.name}</strong><small>{team.id} · 팀 문서 {team.latestOfficialSourceDate}</small></span><span className={team.fullRulesVerified?'patch-status-done':'patch-status-pending'}>{team.fullRulesVerified?'전체 대조 완료':'전체 규칙 대조 대기'}</span></summary><p>{team.decemberArticleChange==='updated-and-applied'?'12월 공식 변경을 앱에 반영했습니다.':'12월 2일 변경 요약에 팀 전용 변경 언급은 없습니다.'} 이 표시는 변경 요약 기준이며, 전체 데이터카드·무장·능력·플로이·장비·편성의 영문 원문 대조 완료를 뜻하지 않습니다.</p><a href={team.source} target="_blank" rel="noreferrer">해당 팀 공식 문서 ↗</a></details>)}</div>
   <h3>팀별 변경</h3><div className="patch-change-list">{audit.teamChanges.map(changeCard)}</div>
+  {(audit.dataCorrections?.length??0)>0&&<><h3>기존 데이터 오류 수정</h3><div className="patch-change-list">{audit.dataCorrections?.map(changeCard)}</div></>}
   <details className="patch-unofficial"><summary>Approved Ops 2026 발매·검증 상태</summary><p>{audit.approvedOps2026.note}</p><ul>{audit.approvedOps2026.documents.map(doc=><li key={doc.label}><strong>{doc.label}:</strong> {doc.observed}</li>)}</ul><p>{audit.approvedOps2026.finding}</p><a href={audit.approvedOps2026.officialReleaseSource} target="_blank" rel="noreferrer">Approved Ops 2026 공식 안내 ↗</a><p>공식 앱 또는 카드의 영문 세부 규칙을 확인하기 전까지 번역 PDF 내용은 미션 목록에 추가하지 않습니다.</p></details>
   <p className="patch-audit-limit">{audit.auditLimit}</p><a href={audit.officialUpdateSource} target="_blank" rel="noreferrer">2026년 12월 GW 업데이트 원문 ↗</a>
  </section>;
