@@ -34,6 +34,7 @@ test('Obscured, same terrain choice and connected Vantage',()=>{
  assert.equal(judge(obscure).obscured,true);
  assert.equal(judge({...obscure,sameTerrain:true,sameTerrainChoice:'cover'}).obscured,false);
  assert.equal(judge({...obscure,sameTerrain:true,sameTerrainChoice:'obscured'}).cover,false);
+ assert.equal(judge({...obscure,targetOrder:'Conceal',sameTerrain:true,sameTerrainChoice:'obscured'}).possible,false);
  assert.equal(judge({...obscure,heavyConnectedToVantage:true}).obscured,false);
  assert.equal(judge({...obscure,heavyPartFarFromBoth:false}).obscured,false);
 });
@@ -45,6 +46,8 @@ test('Shoot action restrictions and dice effects',()=>{
  assert.equal(judge({targetFriendlyInControl:true}).possible,false);
  assert.equal(judge({range:8,distance:9}).possible,false);
  assert.equal(judge({piercing:1}).defenceDice,2);
+ assert.equal(judge({...light,targetOrder:'Conceal',shooterOnVantage:true,heightAdvantage:2,piercing:2}).coverSave,1);
+ assert.equal(judge({...light,piercing:3}).coverSave,0);
  assert.equal(judge({weaponAccurate:1,shooterOnVantage:true,heightAdvantage:2}).accurate,2);
 });
 test('roster weapon profile adapter reads only unconditional targeting rules',()=>{

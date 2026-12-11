@@ -33,18 +33,20 @@ export function judgeShooting(x:ShootingInput):ShootingResult {
   if(exclusive)warnings.push('같은 지형이 Cover와 Obscured를 모두 만든다면 방어자가 선택합니다.');
   const vantageLight=x.shooterOnVantage&&x.heightAdvantage>=2&&x.coverType==='Light';
   const seekBypass=x.seek==='all'||(x.seek==='light'&&x.coverType==='Light');
-  if(x.targetOrder==='Conceal'&&cover&&!seekBypass&&!vantageLight)reasons.push('Conceal 표적이 Cover에 있고 적용 가능한 Seek·Vantage 예외가 없습니다.');
+  // Target eligibility is checked before the defender chooses Cover or Obscured
+  // from one terrain feature. That later choice cannot make a concealed target valid.
+  if(x.targetOrder==='Conceal'&&physicalCover&&!seekBypass&&!vantageLight)reasons.push('Conceal 표적이 Cover에 있고 적용 가능한 Seek·Vantage 예외가 없습니다.');
   const possible=reasons.length===0;
   const improvedCover=possible&&cover&&x.targetOrder==='Conceal'&&vantageLight&&!seekBypass;
-  const coverSave:0|1|2=possible&&cover&&!x.saturate?(improvedCover?2:1):0;
+  const defenceDice=Math.max(0,3-x.piercing);
+  const coverSave:0|1|2=possible&&cover&&!x.saturate?Math.min(defenceDice,improvedCover?2:1) as 0|1|2:0;
   const vantageAccurate:0|1|2=x.shooterOnVantage&&x.targetOrder==='Engage'?(x.heightAdvantage>=4?2:x.heightAdvantage>=2?1:0):0;
   const accurate:0|1|2=possible?(vantageAccurate&&x.weaponAccurate?2:Math.max(vantageAccurate,x.weaponAccurate) as 0|1|2):0;
-  const defenceDice=Math.max(0,3-x.piercing);
   const attackEffects:string[]=[]; const defenceEffects:string[]=[];
   if(possible){
     if(accurate)attackEffects.push(`Accurate ${accurate}: 공격 주사위 최대 ${accurate}개를 굴리지 않고 일반 성공으로 확보 (총 주사위 수 증가 없음)`);
     if(obscured)attackEffects.push('Obscured: 성공 1개를 공격자가 선택해 버리고 모든 치명 성공을 일반 성공으로 처리');
-    if(coverSave===1)defenceEffects.push('Cover Save: 방어 주사위 3개 중 1개를 굴리지 않고 일반 성공으로 확보');
+    if(coverSave===1)defenceEffects.push(improvedCover?'개선된 Cover Save: 남은 방어 주사위 1개를 굴리지 않고 치명 성공으로 확보 가능':'Cover Save: 방어 주사위 중 1개를 굴리지 않고 일반 성공으로 확보');
     if(coverSave===2)defenceEffects.push('개선된 Cover Save: 치명 성공 1개 또는 일반 성공 2개 확보 (방어 주사위 총수는 그대로)');
     if(x.saturate&&cover)defenceEffects.push('Saturate: Cover Save 불가');
     if(x.piercing)defenceEffects.push(`Piercing ${x.piercing}: 방어 주사위 ${defenceDice}개 수집`);
