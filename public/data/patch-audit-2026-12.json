@@ -180,6 +180,14 @@
       "source": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_vespid_stingwings-nlzpwv7uek-hi7rw05vox.pdf",
       "decemberArticleChange": "none-listed",
       "fullRulesVerified": false
+    },
+    {
+      "id": "NEC-CAN",
+      "name": "Canoptek Circle",
+      "latestOfficialSourceDate": "2026-10-29",
+      "source": "https://assets.warhammer-community.com/eng_29-10_kill_team_team_rules_canoptek_circle-phfovhebev-eutxfo8ln9.pdf",
+      "decemberArticleChange": "none-listed",
+      "fullRulesVerified": false
     }
   ],
   "teamChanges": [

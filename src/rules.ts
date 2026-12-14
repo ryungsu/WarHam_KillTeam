@@ -17,19 +17,29 @@ export function loadouts(op:Operative):string[][] {
  else if(n==='scout sergeant') sets=[['Astartes Shotgun','Fists'],['Boltgun','Fists'],['Bolt Pistol','Chainsword']];
  else if(n==='scout warrior') sets=[['Astartes Shotgun','Fists'],['Boltgun','Fists'],['Bolt Pistol','Combat Blade']];
  else if(n==='scout heavy gunner') sets=[['Bolt Pistol','Heavy Bolter','Fists'],['Bolt Pistol','Missile Launcher','Fists']];
- else sets=[op.weapons.map(w=>w.wepName)];
+ else if(op.opTypeId==='NEC-CAN-TC') sets=[['Twin Gauss Reapers','Claws'],['Transdimensional Isolator','Claws']];
+ else if(op.opTypeId==='NEC-CAN-WAR') sets=[['Gauss Scalpel','Claws & Tail'],['Tesla Caster','Claws & Tail']];
+ else return [op.weapons.map(w=>w.wepId)];
  return sets.map(s=>s.map(n=>{const w=op.weapons.find(w=>w.wepName.toLowerCase()===n.toLowerCase());if(!w)throw new Error(`Missing weapon ${op.opTypeId}: ${n}`);return w.wepId}));
 }
 export const isLeader=(op:Operative)=>op.keywords.split(',').some(k=>k.trim()==='LEADER');
-export const teamSize=(t:Team)=>['IMP-TEMPAQ','TAU-VESP'].includes(t.killteamId)?11:['IMP-DW','TYR-RAV'].includes(t.killteamId)?5:['CHAOS-PM','CHAOS-NC'].includes(t.killteamId)?6:t.killteamId==='IMP-AOD'?6:9;
+export const teamSize=(t:Team)=>['IMP-TEMPAQ','TAU-VESP'].includes(t.killteamId)?11:['IMP-DW','TYR-RAV'].includes(t.killteamId)?5:['CHAOS-PM','CHAOS-NC'].includes(t.killteamId)?6:t.killteamId==='IMP-AOD'?6:t.killteamId==='NEC-CAN'?8:9;
 export const equipmentLimit=(r:Roster,t:Team)=>4+(r.members.some(m=>t.opTypes.find(o=>o.opTypeId===m.type)?.abilities.some(a=>a.abilityName==='Adaptable Armoury'))?1:0);
 export function validate(r:Roster,t:Team):string[]{
  const errors:string[]=[];const total=teamSize(t);
  if(r.members.length!==total) errors.push(`오퍼레이티브 ${total}명 필요 · 현재 ${r.members.length}명`);
  const ops=r.members.map(m=>t.opTypes.find(o=>o.opTypeId===m.type));
  if(t.killteamId!=='IMP-DW'&&ops.filter(o=>o&&isLeader(o)).length!==1)errors.push('리더를 정확히 1명 선택하세요.');
+ if(t.killteamId==='NEC-CAN'){
+  for(const [id,required] of [['NEC-CAN-GEO',1],['NEC-CAN-TC',2],['NEC-CAN-ACC',1],['NEC-CAN-REA',1],['NEC-CAN-WAR',3]] as const){
+   const count=ops.filter(o=>o?.opTypeId===id).length;
+   if(count!==required)errors.push(`${t.opTypes.find(o=>o.opTypeId===id)?.opTypeName} ${required}명 필요 · 현재 ${count}명`);
+  }
+  const isolator=t.opTypes.find(o=>o.opTypeId==='NEC-CAN-TC')?.weapons.find(w=>w.wepName==='Transdimensional Isolator');
+  if(isolator&&r.members.filter(m=>m.loadout.includes(isolator.wepId)).length>1)errors.push('Transdimensional Isolator는 최대 1기만 선택할 수 있습니다.');
+ }
  for(const op of t.opTypes){const count=ops.filter(o=>o?.opTypeId===op.opTypeId).length;
-  const max=((op.opTypeName.includes('Warrior')&&t.killteamId!=='CHAOS-PM')||op.opTypeName==='Aquilon Trooper')?total:['Scout Heavy Gunner','Aquilon Gunner'].includes(op.opTypeName)?2:1;
+  const max=t.killteamId==='NEC-CAN'?(op.opTypeId==='NEC-CAN-TC'?2:op.opTypeId==='NEC-CAN-WAR'?3:1):((op.opTypeName.includes('Warrior')&&t.killteamId!=='CHAOS-PM')||op.opTypeName==='Aquilon Trooper')?total:['Scout Heavy Gunner','Aquilon Gunner'].includes(op.opTypeName)?2:1;
   if(count>max)errors.push(`${op.opTypeName} 최대 ${max}명`);
  }
  for(const [i,m] of r.members.entries()){const op=ops[i];if(!op){errors.push('알 수 없는 오퍼레이티브');continue;}

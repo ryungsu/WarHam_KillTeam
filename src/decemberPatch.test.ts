@@ -104,7 +104,7 @@ test('every generated universal stun supply uses the current 2+ test',()=>{
 
 test('audit lists all registered teams and never marks an incomplete team fully verified',()=>{
  assert.deepEqual(audit.teams.map((t:any)=>t.id).sort(),teams.map(t=>t.killteamId).sort());
- assert.equal(audit.teams.length,8);
+ assert.equal(audit.teams.length,9);
  assert.ok(audit.teams.every((t:any)=>t.source.startsWith('https://assets.warhammer-community.com/')));
  assert.ok(audit.teams.every((t:any)=>teamSources[t.id]===t.source), 'team source registry matches audit manifest');
  assert.ok(audit.teams.every((t:any)=>t.fullRulesVerified===false));

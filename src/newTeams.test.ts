@@ -57,3 +57,17 @@ test('Vespid roster requires its leader and drone, and only Warriors can repeat'
   assert.ok(validate(make(team.killteamId, invalid), team).some(error => message.test(error)));
  }
 });
+
+test('Canoptek Circle has eight fixed roles, legal weapon choices and one isolator',()=>{
+ const t=get('NEC-CAN');assert.equal(teamSize(t),8);
+ assert.match(t.opTypes.find(o=>o.opTypeId==='NEC-CAN-GEO')!.keywords,/LEADER, CRYPTEK, GEOMANCER/);
+ assert.equal(t.opTypes.find(o=>o.opTypeId==='NEC-CAN-TC')?.WOUNDS,21);
+ assert.ok(t.opTypes[0].abilities.find(a=>a.abilityName==='Obelisk Node Matrix')?.description.includes('Accurate 2'));
+ const names=['Geomancer','Canoptek Tomb Crawler','Canoptek Tomb Crawler','Canoptek Macrocyte Accelerator','Canoptek Macrocyte Reanimator',...Array(3).fill('Canoptek Macrocyte Warrior')];
+ const r=make('NEC-CAN',names);assert.deepEqual(validate(r,t),[]);
+ const crawlers=r.members.filter(m=>m.type==='NEC-CAN-TC');crawlers[0].loadout=loadouts(t.opTypes.find(o=>o.opTypeId==='NEC-CAN-TC')!)[1];assert.deepEqual(validate(r,t),[]);
+ crawlers[1].loadout=crawlers[0].loadout;assert.ok(validate(r,t).some(e=>e.includes('Isolator')));
+ assert.equal(loadouts(t.opTypes.find(o=>o.opTypeId==='NEC-CAN-WAR')!).length,2);
+ assert.equal(eligibleTac({kind:'tac',archetype:'recon'} as never,'NEC-CAN'),true);
+ assert.equal(eligibleTac({kind:'tac',archetype:'security'} as never,'NEC-CAN'),true);
+});

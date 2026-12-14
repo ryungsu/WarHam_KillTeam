@@ -1,6 +1,7 @@
 import {vespidNames,vespidTexts} from './vespidTranslations';
 import {expansionNames,expansionTexts} from './expansionTranslations';
 import {aquilonNames,aquilonTexts} from './aquilonTranslations';
+import {canoptekNames,canoptekTexts} from './canoptekTranslations';
 export const names:Record<string,string>={
 'Angels Of Death':'죽음의 천사','Scout Squad':'스카웃 스쿼드','Space Marine Captain':'스페이스 마린 캡틴','Assault Intercessor Sergeant':'어썰트 인터세서 서전트','Intercessor Sergeant':'인터세서 서전트','Eliminator Sniper':'엘리미네이터 스나이퍼','Assault Intercessor Grenadier':'어썰트 인터세서 그레네디어','Assault Intercessor Warrior':'어썰트 인터세서 워리어','Heavy Intercessor Gunner':'헤비 인터세서 거너','Intercessor Gunner':'인터세서 거너','Intercessor Warrior':'인터세서 워리어','Scout Sergeant':'스카웃 서전트','Scout Heavy Gunner':'스카웃 헤비 거너','Scout Hunter':'스카웃 헌터','Scout Sniper':'스카웃 스나이퍼','Scout Tracker':'스카웃 트래커','Scout Warrior':'스카웃 워리어',
 'Plasma Pistol':'플라즈마 피스톨','Power Fist':'파워 피스트','Hand Flamer':'핸드 플레이머','Heavy Bolt Pistol':'헤비 볼트 피스톨','Chainsword':'체인소드','Power Weapon':'파워 웨폰','Thunder Hammer':'썬더 해머','Auto Bolt Rifle':'오토 볼트 라이플','Bolt Rifle':'볼트 라이플','Stalker Bolt Rifle':'스토커 볼트 라이플','Fists':'주먹','Bolt Pistol':'볼트 피스톨','Bolt Sniper Rifle':'볼트 스나이퍼 라이플','Frag Grenade':'프랙 수류탄','Krak Grenade':'크랙 수류탄','Heavy Bolter':'헤비 볼터','Auxiliary Grenade Launcher':'보조 유탄 발사기','Astartes Shotgun':'아스타르테스 샷건','Boltgun':'볼트건','Missile Launcher':'미사일 런처','Combat Blade':'컴뱃 블레이드','Sniper Rifle':'스나이퍼 라이플','Standard':'일반','Supercharge':'과충전',
@@ -121,3 +122,5 @@ Object.assign(texts,expansionTexts);
 
 Object.assign(names,vespidNames);
 Object.assign(texts,vespidTexts);
+Object.assign(names,canoptekNames);
+Object.assign(texts,canoptekTexts);

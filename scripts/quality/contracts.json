@@ -8,7 +8,8 @@
     "CHAOS-PM": {"size":6,"factionAbilities":["Astartes","*Poison","Disgustingly Resilient"],"portraitProof":true},
     "CHAOS-NC": {"size":6,"factionAbilities":["Astartes","In Midnight Clad"],"portraitProof":true},
     "TAU-VESP": {"size":11,"factionAbilities":["Communion","Neutron Charge","Fly"],"portraitProof":true},
-    "TYR-RAV": {"size":5,"factionAbilities":["Burrow","Tunnel","Predatory Instincts"],"portraitProof":true}
+    "TYR-RAV": {"size":5,"factionAbilities":["Burrow","Tunnel","Predatory Instincts"],"portraitProof":true},
+    "NEC-CAN": {"size":8,"factionAbilities":["Obelisk Node Matrix"]}
   },
   "inlineFixtures":["Severe","Lim1","Hvy(Repos)","Rnd","Tor2\"","Sil","Rend","Psychic"],
   "scopedFixtures":{

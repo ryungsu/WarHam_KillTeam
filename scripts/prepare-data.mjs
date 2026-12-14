@@ -1,13 +1,29 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 const raw=readFileSync(new URL('../data-original/upstream.json',import.meta.url),'utf8');
-const teams=JSON.parse(raw).filter(t=>['IMP-AOD','IMP-SCT','IMP-DW','IMP-TEMPAQ','CHAOS-PM','CHAOS-NC','TYR-RAV','TAU-VESP'].includes(t.killteamId));
+const teams=JSON.parse(raw).filter(t=>['IMP-AOD','IMP-SCT','IMP-DW','IMP-TEMPAQ','CHAOS-PM','CHAOS-NC','TYR-RAV','TAU-VESP','NEC-CAN'].includes(t.killteamId));
 mkdirSync(new URL('../data-original/',import.meta.url),{recursive:true});
 writeFileSync(new URL('../data-original/teams.json',import.meta.url),JSON.stringify(teams,null,2));
 const overrides=JSON.parse(readFileSync(new URL('../data-original/new-team-overrides.json',import.meta.url),'utf8'));
 for(const t of teams){
  for(const o of t.opTypes){if(t.killteamId==='TYR-RAV')o.WOUNDS=o.opTypeId==='TYR-RAV-PRM'?19:18;for(const a of o.abilities){if(t.killteamId==='CHAOS-PM'&&a.abilityName==='*Toxic')a.description=overrides.abilities['CHAOS-PM-CHAMP-A-TOX'];if(t.killteamId==='TYR-RAV'&&['Burrow','Tunnel','Predatory Instincts'].includes(a.abilityName))a.isFactionRule=true;if(overrides.abilities[a.abilityId])a.description=overrides.abilities[a.abilityId];if(overrides.abilityNotes?.[a.abilityId])a.description+=`\n\n${overrides.abilityNotes[a.abilityId]}`;}for(const w of o.weapons)if(w.wepName==='Venom Blast'&&t.killteamId==='TYR-RAV')w.wepName='Venom Bolt'}
  for(const p of t.ploys)if(overrides.ploys[p.ployId])p.description=overrides.ploys[p.ployId];
+ if(t.killteamId==='CHAOS-NC')for(const ability of t.opTypes.flatMap(o=>o.abilities))if(ability.abilityName==='In Midnight Clad')ability.description=ability.description.replace(/- t’s within 1"/g,'- It’s within 1"');
+ if(t.killteamId==='CHAOS-PM')for(const ability of t.opTypes.flatMap(o=>o.abilities))if(ability.abilityName==='Flail')ability.description=ability.description.replace('that iss both visible','that’s both visible');
+ if(t.killteamId==='NEC-CAN'){
+  const geomancer=t.opTypes.find(o=>o.opTypeId==='NEC-CAN-GEO');
+  if(!geomancer)throw Error('Missing Canoptek Geomancer');
+  geomancer.keywords='CANOPTEK CIRCLE, NECRON, LEADER, CRYPTEK, GEOMANCER';
+  const matrix=t.opTypes.flatMap(o=>o.abilities).filter(a=>a.abilityName==='Obelisk Node Matrix');
+  for(const ability of matrix)ability.description=ability.description.replace('Accurate 1 weapon rule','Accurate 2 weapon rule');
+  const crawler=t.opTypes.find(o=>o.opTypeId==='NEC-CAN-TC');
+  if(!crawler)throw Error('Missing Canoptek Tomb Crawler');
+  crawler.WOUNDS=21;
+  const defence=t.opTypes.find(o=>o.opTypeId==='NEC-CAN-WAR')?.abilities.find(a=>a.abilityName==='Aggressive Defence');
+  if(!defence)throw Error('Missing Canoptek Aggressive Defence');
+  defence.description=defence.description.replace('inflict 1 damage on that enemy operative','inflict damage on that enemy operative equal to the result');
+  for(const o of t.opTypes)for(const w of o.weapons)for(const p of w.profiles)p.WR=p.WR.replace(/\bSev\b/g,'Severe');
+ }
  if(t.killteamId==='IMP-TEMPAQ'){
   // Official datacards clarify Salvo targeting; keep upstream English in data-original.
   const salvo=t.opTypes.flatMap(o=>o.abilities).find(a=>a.abilityName==='*Salvo');

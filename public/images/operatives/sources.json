@@ -340,5 +340,35 @@
     "titleY": 399.5,
     "imageY": 386.56,
     "mappingMethod": "same PDF card header coordinates"
+  },
+  {
+    "id": "NEC-CAN-GEO",
+    "source": "local Kill Team Core reference snapshot",
+    "sourceFile": "external/killteamcore/assets/canoptekcircle-operative-geomancer.jpg",
+    "mappingMethod": "explicit operative-name match; no official PDF card proof"
+  },
+  {
+    "id": "NEC-CAN-ACC",
+    "source": "local Kill Team Core reference snapshot",
+    "sourceFile": "external/killteamcore/assets/canoptekcircle-operative-accelerator.jpg",
+    "mappingMethod": "explicit operative-name match; no official PDF card proof"
+  },
+  {
+    "id": "NEC-CAN-REA",
+    "source": "local Kill Team Core reference snapshot",
+    "sourceFile": "external/killteamcore/assets/canoptekcircle-operative-reanimator.jpg",
+    "mappingMethod": "explicit operative-name match; no official PDF card proof"
+  },
+  {
+    "id": "NEC-CAN-WAR",
+    "source": "local Kill Team Core reference snapshot",
+    "sourceFile": "external/killteamcore/assets/canoptekcircle-operative-warrior.jpg",
+    "mappingMethod": "explicit operative-name match; no official PDF card proof"
+  },
+  {
+    "id": "NEC-CAN-TC",
+    "source": "local Kill Team Core reference snapshot",
+    "sourceFile": "external/killteamcore/assets/canoptekcircle-operative-tombcrawler.jpg",
+    "mappingMethod": "explicit operative-name match; no official PDF card proof"
   }
 ]
